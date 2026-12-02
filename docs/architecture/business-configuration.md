@@ -2,7 +2,7 @@
 
 ## Scope and Boundary
 
-Business configuration configures a real workflow on the accepted generic platform. It does not introduce a Workflow Engine, a business SQL schema, Legacy migration or startup-time provisioning.
+Business configuration configures a real workflow on the accepted generic platform. It does not introduce a Workflow Engine, a business SQL schema or startup-time provisioning.
 
 ```text
 business manifest / business API / business UI
@@ -51,4 +51,4 @@ No Business configuration Prisma migration is required. The 14 generic core tabl
 
 ## Scope Boundary
 
-The manifest and business report define the target for Legacy migration Legacy migration. Legacy migration mapping v2 applies one approved metadata-only preservation revision: optional text fields `合同联系人`, `电话` and `邮箱` are added to `客户合同信息表` and both management View layouts. The two-business-Table model, Generic physical schema and dependency direction remain unchanged. Production deployment and backup/restore remain Production baseline; final E2E and LAN deployment remain LAN deployment.
+The manifest includes optional contract-level text fields `合同联系人`, `电话` and `邮箱` in `客户合同信息表` and both management View layouts. The two-business-Table model, Generic physical schema and dependency direction remain unchanged. Production deployment and backup/restore remain Production baseline; final E2E and LAN deployment remain LAN deployment.

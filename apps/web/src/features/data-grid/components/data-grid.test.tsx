@@ -410,7 +410,7 @@ describe("DataGrid", () => {
     expect(dataCells[4]).toHaveStyle({ width: "140px" });
   });
 
-  it("supports Feishu-style local and context-menu group interactions without persistent controls", async () => {
+  it("supports local and context-menu group interactions without persistent controls", async () => {
     virtual.useVirtualizer.mockImplementation(({ count }: { count: number }) => ({
       getTotalSize: () => count * 42,
       getVirtualItems: () => Array.from({ length: count }, (_, index) => ({ index, key: index, size: 42, start: index * 42 })),

@@ -23,4 +23,4 @@ The production update, backup, restore, health-check, and bootstrap-verification
 
 ## Boundaries
 
-Production baseline does not configure TLS certificates, DNS, firewall rules, remote SSH, scheduled backups, production retention, or final LAN rollout. Those are LAN deployment or later operational work. Legacy Feishu migration is complete from Legacy migration and is not rerun by packaging commands.
+Production baseline does not configure TLS certificates, DNS, firewall rules, remote SSH, scheduled backups, production retention, or final LAN rollout. Those are LAN deployment or later operational work.

@@ -116,8 +116,6 @@ The dependency direction is business module to generic Tables, Fields, Views, Re
 
 The Prisma schema remains the 14 generic core tables. Business configuration introduces no `Customer`, `Contract`, `Standard`, or `Participant` SQL model, mirror table, cache table, or migration.
 
-## Acceptance and Legacy migration Contract
+## Acceptance
 
 Disposable integration fixtures cover full/partial/unpaid formulas, two contracts for one unit and standard, unsigned participants, original order, duplicate rejection, concurrent Commit, later contract Rematch, soft-delete/restore matching, permissions, Audit and persistence boundaries. Performance smoke uses 10k contracts, 10k participants and 1k rematches; the business matcher performs two source Record reads and server-side View pages remain capped at 200.
-
-This document and the manifest are the Legacy migration target contract: target Table names, Field names/types, Relation, Formula, Rollup, Views and normalization rules must not be redesigned during migration. Legacy migration mapping v2 adds only `合同联系人`, `电话` and `邮箱` as optional contract-level text fields after approved Legacy preservation review (nonblank statistics 30/30/29); it adds no physical Table or SQL model. Formal Legacy migration remains `NOT_STARTED` until Legacy migration commit authorization.

@@ -6,7 +6,7 @@ Trash and audit adds an administrator-only Trash Center and read-only Audit admi
 
 Supported Trash resource types are `table`, `field`, `record`, `view` and `attachment`. Users and Field Options are not independent Trash resources. The normal workspace continues to exclude deleted resources.
 
-Business configuration, legacy migration, production backup/restore, scheduled retention, automatic purge, Kanban, Calendar and Gantt remain outside this component's scope.
+Business configuration, production backup/restore, scheduled retention, automatic purge, Kanban, Calendar and Gantt remain outside this component's scope.
 
 ## Lifecycle and Authorization
 
@@ -75,4 +75,4 @@ Lifecycle IDs and file paths are server-controlled. Purge rejects active resourc
 
 ## Scope Boundary
 
-Trash and audit completes Trash lifecycle and Audit administration. It does not implement Business configuration business configuration or Legacy migration legacy data migration, and it does not read private legacy files.
+Trash and audit completes Trash lifecycle and Audit administration. It does not implement business configuration.

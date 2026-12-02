@@ -45,4 +45,4 @@ After restore, run the current API integration and health checks against the dis
 
 On failure, the formal database is untouched. Remove only disposable restore targets after recording verification results. Missing or wrong confirmation, corrupted dump/archive/manifest/checksum, missing files, traversal, absolute paths, links, and non-empty DB/directory/volume targets fail closed. `pnpm test:backup-restore <bundle>` performs these checks against copied bundles and unique disposable targets.
 
-Production baseline never installs cron or deletes older backups. The Legacy migration pre-migration backup and the validated Production baseline post-migration backup must both be retained until an explicit future retention decision.
+Production baseline never installs cron or deletes older backups. Keep backups until you make an explicit retention decision.

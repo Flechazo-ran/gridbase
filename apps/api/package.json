@@ -39,13 +39,6 @@
     "test:attachments:performance": "jest --config jest.integration.config.cjs --runInBand test/integration/attachments.performance.integration.spec.ts",
     "test:trash-audit": "jest --config jest.integration.config.cjs --runInBand test/integration/trash-audit.integration.spec.ts test/integration/trash-audit-guards.integration.spec.ts",
     "test:trash-audit:performance": "jest --config jest.integration.config.cjs --runInBand test/integration/trash-audit.performance.integration.spec.ts",
-    "test:migration:legacy": "jest --config jest.integration.config.cjs --runInBand test/integration/legacy-feishu-migration.integration.spec.ts",
-    "migration:legacy:audit": "tsx src/migration/legacy-feishu.cli.ts audit",
-    "migration:legacy:preview": "tsx src/migration/legacy-feishu.cli.ts preview",
-    "migration:legacy:dry-run": "pnpm build && node dist/migration/legacy-feishu.cli.js dry-run",
-    "migration:legacy:verify": "pnpm build && node dist/migration/legacy-feishu.cli.js verify",
-    "migration:legacy:commit": "pnpm build && node dist/migration/legacy-feishu.cli.js commit",
-    "migration:legacy:verify-formal": "pnpm build && node dist/migration/legacy-feishu.cli.js verify-formal",
     "users:reset-passwords:local": "tsx src/maintenance/reset-local-passwords.cli.ts"
   },
   "dependencies": {

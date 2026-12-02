@@ -113,7 +113,6 @@ async function databaseCounts(db) {
     'participants', (SELECT count(*) FROM record_relations rr JOIN data_fields f ON f.id=rr.source_field_id JOIN data_tables t ON t.id=f.table_id WHERE f.name='参编单位' AND t.name='标准库' AND rr.deleted_at IS NULL),
     'participantImports', (SELECT count(*) FROM records r JOIN data_tables t ON t.id=r.table_id WHERE t.name='参编名单导入表' AND t.deleted_at IS NULL AND r.deleted_at IS NULL),
     'relations', (SELECT count(*) FROM record_relations WHERE deleted_at IS NULL),
-    'migrationSummary', (SELECT count(*) FROM audit_logs WHERE metadata->>'eventType'='LEGACY_MIGRATION_COMMITTED'),
     'schemaMigrations', (SELECT count(*) FROM _prisma_migrations)
   )::text`;
   return JSON.parse(await sql(db, statement));
