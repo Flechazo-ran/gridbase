@@ -1,0 +1,17 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "business-configs/*"
+
+allowBuilds:
+  "@nestjs/core": true
+  "@prisma/engines": true
+  "@scarf/scarf": false
+  argon2: true
+  esbuild: true
+  prisma: true
+  sharp: true
+  tesseract.js: true
+
+minimumReleaseAgeExclude:
+  - tsx@4.23.10

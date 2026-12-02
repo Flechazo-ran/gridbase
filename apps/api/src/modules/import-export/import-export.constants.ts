@@ -1,0 +1,14 @@
+export const MAX_IMPORT_FILE_BYTES = 20 * 1024 * 1024;
+export const MAX_IMPORT_SHEETS = 50;
+export const MAX_IMPORT_ROWS = 10_000;
+export const MAX_IMPORT_COLUMNS = 200;
+export const MAX_IMPORT_CELL_CHARACTERS = 10_000;
+export const MAX_IMPORT_CELLS = 2_000_000;
+export const MAX_IMPORT_HEADER_ROW = 100;
+export const MAX_IMPORT_VALIDATION_ERRORS = 200;
+export const MAX_XLSX_ENTRIES = 1_000;
+export const MAX_XLSX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024;
+export const MAX_XLSX_ENTRY_BYTES = 50 * 1024 * 1024;
+export const DEFAULT_IMPORT_SESSION_TTL_MS = 30 * 60 * 1_000;
+export const MAX_EXPORT_ROWS = 50_000;
+export const EXPORT_PAGE_SIZE = 750;

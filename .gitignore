@@ -1,0 +1,51 @@
+.DS_Store
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.production.example
+!.env.server.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+.next-*/
+dist/
+coverage/
+*.tsbuildinfo
+apps/web/next-env.d.ts
+apps/api/src/generated/prisma/
+
+# Test output
+playwright-report/
+test-results/
+/reports/
+
+# Runtime data and private business material
+storage/*
+!storage/.gitkeep
+private/
+# Runtime application deployment baseline (never commit)
+private/deployment-state.json
+/logs/
+/pids/
+/reports/
+/.deployment/
+
+# Local delivery and agent artifacts
+release-artifacts/
+/.claude/
+
+# Database backups and temporary files
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.tar.gz
+*.zip
+*.tmp
+*.temp

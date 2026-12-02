@@ -1,0 +1,354 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  username           String    @db.VarChar(64)
+  displayName        String    @map("display_name") @db.VarChar(100)
+  passwordHash       String    @map("password_hash") @db.Text
+  isAdmin            Boolean   @default(false) @map("is_admin")
+  status             String    @default("active") @db.VarChar(16)
+  mustChangePassword Boolean   @default(false) @map("must_change_password")
+  lastLoginAt        DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt          DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  tablePermissions    TablePermission[]
+  createdTables       DataTable[]       @relation("DataTableCreatedBy")
+  createdRecords      Record[]          @relation("RecordCreatedBy")
+  updatedRecords      Record[]          @relation("RecordUpdatedBy")
+  createdViews        View[]            @relation("ViewCreatedBy")
+  uploadedAttachments Attachment[]      @relation("AttachmentUploadedBy")
+  authSessions        AuthSession[]
+  personalViews       PersonalView[]
+  participantListVersions ParticipantListVersion[] @relation("ParticipantListImportedBy")
+
+  @@map("users")
+}
+
+model TablePermission {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  tableId    String   @map("table_id") @db.Uuid
+  permission String   @db.VarChar(16)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  table DataTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tableId], map: "table_permissions_user_id_table_id_key")
+  @@index([tableId], map: "table_permissions_table_id_idx")
+  @@map("table_permissions")
+}
+
+model DataTable {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug           String    @unique @default(dbgenerated("'table-' || replace(gen_random_uuid()::text, '-', '')")) @db.VarChar(120)
+  name           String    @db.VarChar(120)
+  description    String?   @db.Text
+  position       Int       @default(0)
+  primaryFieldId String?   @map("primary_field_id") @db.Uuid
+  createdById    String    @map("created_by") @db.Uuid
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  primaryField DataField?        @relation("PrimaryField", fields: [primaryFieldId], references: [id], onDelete: SetNull)
+  createdBy    User              @relation("DataTableCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  fields       DataField[]       @relation("TableFields")
+  permissions  TablePermission[]
+  records      Record[]
+  views        View[]
+  personalViews PersonalView[]
+
+  @@index([createdById], map: "data_tables_created_by_idx")
+  @@index([primaryFieldId], map: "data_tables_primary_field_id_idx")
+  @@map("data_tables")
+}
+
+model DataField {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tableId     String    @map("table_id") @db.Uuid
+  name        String    @db.VarChar(120)
+  fieldType   String    @map("field_type") @db.VarChar(30)
+  position    Int       @default(0)
+  required    Boolean   @default(false)
+  readonly    Boolean   @default(false)
+  uniqueValue Boolean   @default(false) @map("unique_value")
+  config      Json      @default("{}") @db.JsonB
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  table             DataTable          @relation("TableFields", fields: [tableId], references: [id], onDelete: Cascade)
+  primaryForTables  DataTable[]        @relation("PrimaryField")
+  options           FieldOption[]
+  sourceRelations   RecordRelation[]   @relation("RelationSourceField")
+  viewFilters       ViewFilter[]
+  viewSorts         ViewSort[]
+  viewGroups        ViewGroup[]
+  recordAttachments RecordAttachment[]
+
+  @@index([tableId], map: "data_fields_table_id_idx")
+  @@map("data_fields")
+}
+
+model FieldOption {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fieldId   String    @map("field_id") @db.Uuid
+  label     String    @db.VarChar(120)
+  color     String?   @db.VarChar(30)
+  position  Int       @default(0)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  field DataField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([fieldId], map: "field_options_field_id_idx")
+  @@map("field_options")
+}
+
+model Record {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tableId     String    @map("table_id") @db.Uuid
+  data        Json      @default("{}") @db.JsonB
+  version     BigInt    @default(1)
+  createdById String?   @map("created_by") @db.Uuid
+  updatedById String?   @map("updated_by") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  table           DataTable          @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  createdBy       User?              @relation("RecordCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy       User?              @relation("RecordUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  sourceRelations RecordRelation[]   @relation("RelationSourceRecord")
+  targetRelations RecordRelation[]   @relation("RelationTargetRecord")
+  attachments     RecordAttachment[]
+  standardParticipantListVersions ParticipantListVersion[] @relation("ParticipantListStandard")
+
+  @@index([tableId], map: "records_table_id_idx")
+  @@index([createdById], map: "records_created_by_idx")
+  @@index([updatedById], map: "records_updated_by_idx")
+  @@index([data], type: Gin, map: "records_data_gin_idx")
+  @@map("records")
+}
+
+model RecordRelation {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sourceRecordId String    @map("source_record_id") @db.Uuid
+  sourceFieldId  String    @map("source_field_id") @db.Uuid
+  targetRecordId String    @map("target_record_id") @db.Uuid
+  position       Int       @default(0)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  sourceRecord Record    @relation("RelationSourceRecord", fields: [sourceRecordId], references: [id], onDelete: Cascade)
+  sourceField  DataField @relation("RelationSourceField", fields: [sourceFieldId], references: [id], onDelete: Cascade)
+  targetRecord Record    @relation("RelationTargetRecord", fields: [targetRecordId], references: [id], onDelete: Cascade)
+
+  @@map("record_relations")
+}
+
+model ParticipantListVersion {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  standardId   String   @map("standard_id") @db.Uuid
+  version      Int
+  isCurrent    Boolean  @default(false) @map("is_current")
+  sourceType   String   @map("source_type") @db.VarChar(20)
+  rawText      String?  @map("raw_text") @db.Text
+  importedById String?  @map("imported_by") @db.Uuid
+  importedAt   DateTime @default(now()) @map("imported_at") @db.Timestamptz(6)
+
+  standard  Record                  @relation("ParticipantListStandard", fields: [standardId], references: [id], onDelete: Restrict)
+  importedBy User?                  @relation("ParticipantListImportedBy", fields: [importedById], references: [id], onDelete: SetNull)
+  members    ParticipantListMember[]
+
+  @@unique([standardId, version], map: "participant_list_versions_standard_version_key")
+  @@index([standardId, isCurrent], map: "participant_list_versions_standard_current_idx")
+  @@index([importedById], map: "participant_list_versions_imported_by_idx")
+  @@map("participant_list_versions")
+}
+
+model ParticipantListMember {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  versionId       String   @map("version_id") @db.Uuid
+  participantName String   @map("participant_name") @db.Text
+  participantKey  String   @map("participant_key") @db.Text
+  originalOrder   Int?     @map("original_order")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  version ParticipantListVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, originalOrder], map: "participant_list_members_version_order_key")
+  @@index([versionId, participantKey], map: "participant_list_members_version_key_idx")
+  @@map("participant_list_members")
+}
+
+model View {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tableId     String    @map("table_id") @db.Uuid
+  name        String    @db.VarChar(120)
+  type        String    @default("grid") @db.VarChar(20)
+  position    Int       @default(0)
+  config      Json      @default("{}") @db.JsonB
+  createdById String?   @map("created_by") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  table     DataTable    @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  createdBy User?        @relation("ViewCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  filters   ViewFilter[]
+  sorts     ViewSort[]
+  groups    ViewGroup[]
+
+  @@index([tableId], map: "views_table_id_idx")
+  @@index([createdById], map: "views_created_by_idx")
+  @@map("views")
+}
+
+model PersonalView {
+  userId     String   @map("user_id") @db.Uuid
+  tableId    String   @map("table_id") @db.Uuid
+  definition Json     @default("{}") @db.JsonB
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  table DataTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
+
+  @@id([userId, tableId])
+  @@index([tableId], map: "personal_views_table_id_idx")
+  @@map("personal_views")
+}
+
+model ViewFilter {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  viewId   String @map("view_id") @db.Uuid
+  fieldId  String @map("field_id") @db.Uuid
+  operator String @db.VarChar(30)
+  value    Json?  @db.JsonB
+  position Int    @default(0)
+
+  view  View      @relation(fields: [viewId], references: [id], onDelete: Cascade)
+  field DataField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([viewId], map: "view_filters_view_id_idx")
+  @@index([fieldId], map: "view_filters_field_id_idx")
+  @@map("view_filters")
+}
+
+model ViewSort {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  viewId    String @map("view_id") @db.Uuid
+  fieldId   String @map("field_id") @db.Uuid
+  direction String @db.VarChar(4)
+  position  Int    @default(0)
+
+  view  View      @relation(fields: [viewId], references: [id], onDelete: Cascade)
+  field DataField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([viewId], map: "view_sorts_view_id_idx")
+  @@index([fieldId], map: "view_sorts_field_id_idx")
+  @@map("view_sorts")
+}
+
+model ViewGroup {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  viewId    String @map("view_id") @db.Uuid
+  fieldId   String @map("field_id") @db.Uuid
+  direction String @default("asc") @db.VarChar(4)
+  position  Int    @default(0)
+
+  view  View      @relation(fields: [viewId], references: [id], onDelete: Cascade)
+  field DataField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([viewId], map: "view_groups_view_id_idx")
+  @@index([fieldId], map: "view_groups_field_id_idx")
+  @@map("view_groups")
+}
+
+model Attachment {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  originalName String    @map("original_name") @db.Text
+  storedName   String    @map("stored_name") @db.Text
+  storagePath  String    @map("storage_path") @db.Text
+  mimeType     String?   @map("mime_type") @db.VarChar(150)
+  fileSize     BigInt    @map("file_size")
+  sha256       String?   @db.Char(64)
+  uploadedById String?   @map("uploaded_by") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt    DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  uploadedBy        User?              @relation("AttachmentUploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull)
+  recordAttachments RecordAttachment[]
+
+  @@index([uploadedById], map: "attachments_uploaded_by_idx")
+  @@map("attachments")
+}
+
+model RecordAttachment {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  recordId     String    @map("record_id") @db.Uuid
+  fieldId      String    @map("field_id") @db.Uuid
+  attachmentId String    @map("attachment_id") @db.Uuid
+  position     Int       @default(0)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt    DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  record     Record     @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  field      DataField  @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  attachment Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+
+  @@index([recordId], map: "record_attachments_record_id_idx")
+  @@index([fieldId], map: "record_attachments_field_id_idx")
+  @@index([attachmentId], map: "record_attachments_attachment_id_idx")
+  @@map("record_attachments")
+}
+
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  userId     String?  @map("user_id") @db.Uuid
+  tableId    String?  @map("table_id") @db.Uuid
+  recordId   String?  @map("record_id") @db.Uuid
+  action     String   @db.VarChar(20)
+  beforeData Json?    @map("before_data") @db.JsonB
+  afterData  Json?    @map("after_data") @db.JsonB
+  metadata   Json     @default("{}") @db.JsonB
+  ipAddress  String?  @map("ip_address") @db.Inet
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId], map: "audit_logs_user_id_idx")
+  @@index([tableId], map: "audit_logs_table_id_idx")
+  @@index([recordId], map: "audit_logs_record_id_idx")
+  @@index([createdAt], map: "audit_logs_created_at_idx")
+  @@map("audit_logs")
+}
+
+model AuthSession {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique(map: "auth_sessions_token_hash_key") @map("token_hash") @db.Char(64)
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
+  lastSeenAt DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(6)
+  ipAddress  String?   @map("ip_address") @db.Inet
+  userAgent  String?   @map("user_agent") @db.Text
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "auth_sessions_user_id_idx")
+  @@index([expiresAt], map: "auth_sessions_expires_at_idx")
+  @@map("auth_sessions")
+}

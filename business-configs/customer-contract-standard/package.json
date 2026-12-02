@@ -1,0 +1,14 @@
+{
+  "name": "@internal-multitable/business-configs-customer-contract-standard",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/manifest.js",
+  "types": "dist/manifest.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@internal-multitable/shared": "workspace:*"
+  }
+}

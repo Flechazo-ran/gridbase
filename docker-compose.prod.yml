@@ -1,0 +1,184 @@
+name: ${COMPOSE_PROJECT_NAME:-internal-multitable-prod}
+
+services:
+  postgres:
+    image: postgres:18.3-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    networks: [backend]
+    logging: &default-logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  migrate:
+    image: internal-multitable/api-migrate:${IMAGE_TAG:?IMAGE_TAG is required}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: migration
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+    networks: [backend]
+    logging: *default-logging
+
+  seed:
+    image: internal-multitable/api-migrate:${IMAGE_TAG:?IMAGE_TAG is required}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: migration
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+    command: ["pnpm", "--filter", "@internal-multitable/api", "db:seed"]
+    restart: "no"
+    networks: [backend]
+    logging: *default-logging
+
+  business-bootstrap:
+    image: internal-multitable/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runtime
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+      FILE_STORAGE_ROOT: /data/attachments
+    volumes: [attachments_data:/data/attachments]
+    command: ["node", "dist/bootstrap/business-bootstrap.cli.js", "run"]
+    restart: "no"
+    networks: [backend]
+    logging: *default-logging
+
+  initial-data:
+    profiles: ["initial-data"]
+    image: internal-multitable/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runtime
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+    command: ["node", "dist/business/initial-data-seed.js", "execute"]
+    restart: "no"
+    networks: [backend]
+    logging: *default-logging
+
+  storage-init:
+    image: internal-multitable/api-storage-init:${IMAGE_TAG:?IMAGE_TAG is required}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runtime
+    user: root
+    command: ["sh", "-c", "mkdir -p /data/attachments/.tmp /data/attachments/.purge /tmp/imports /tmp/exports && chown -R 1001:1001 /data /tmp/imports /tmp/exports && chmod 700 /data/attachments /data/attachments/.tmp /data/attachments/.purge"]
+    volumes: [attachments_data:/data/attachments]
+    networks: [backend]
+    restart: "no"
+    logging: *default-logging
+
+  api:
+    image: internal-multitable/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runtime
+    environment:
+      NODE_ENV: production
+      API_PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3100}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+      SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-imt_session}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
+      ENABLE_SWAGGER: ${ENABLE_SWAGGER:-false}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-12}
+      PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-10}
+      LOGIN_RATE_LIMIT_MAX: ${LOGIN_RATE_LIMIT_MAX:-10}
+      LOGIN_RATE_LIMIT_WINDOW_MS: ${LOGIN_RATE_LIMIT_WINDOW_MS:-60000}
+      FILE_STORAGE_ROOT: /data/attachments
+      IMPORT_TMP_DIR: /tmp/imports
+      EXPORT_TMP_DIR: /tmp/exports
+    volumes: [attachments_data:/data/attachments]
+    ports: ["${API_PORT:-3101}:3001"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+    networks: [ingress, backend]
+    logging: *default-logging
+
+  web:
+    image: internal-multitable/web:${WEB_IMAGE_TAG:-${IMAGE_TAG:?IMAGE_TAG is required}}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: runtime
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      API_ORIGIN: http://api:3001
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+    networks: [backend]
+    logging: *default-logging
+
+  nginx:
+    image: nginx:1.28.0-alpine3.21
+    ports: ["${NGINX_PORT:-3100}:8080"]
+    volumes: ["./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/healthz | grep -q '^ok'"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped
+    networks: [ingress, backend]
+    logging: *default-logging
+
+networks:
+  ingress:
+  backend:
+    internal: true
+
+volumes:
+  postgres_data:
+  attachments_data:
