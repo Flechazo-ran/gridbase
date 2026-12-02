@@ -6,7 +6,7 @@ import type { ColumnsType } from "antd/es/table";
 import dayjs, { type Dayjs } from "dayjs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import type { TrashItemDto, TrashResourceType } from "@internal-multitable/shared";
+import type { TrashItemDto, TrashResourceType } from "@gridbase/shared";
 import { AdminRoute } from "../../../components/admin-route";
 import { AdminShell } from "../../../components/admin-shell";
 import { ApiClientError, tablesApi, trashApi, type ManagedTable } from "../../../services/api-client";

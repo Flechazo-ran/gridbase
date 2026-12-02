@@ -1,4 +1,4 @@
-import type { JsonValue } from "@internal-multitable/shared";
+import type { JsonValue } from "@gridbase/shared";
 
 import { PrismaService } from "../../../database/prisma.service";
 import type { AuthUserDto } from "../../auth/auth.types";

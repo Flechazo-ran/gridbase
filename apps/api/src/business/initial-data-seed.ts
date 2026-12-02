@@ -1,7 +1,7 @@
 import "../config/load-environment";
 
 import { PrismaPg } from "@prisma/adapter-pg";
-import type { JsonValue } from "@internal-multitable/shared";
+import type { JsonValue } from "@gridbase/shared";
 
 import { PrismaClient, type Prisma } from "../generated/prisma/client";
 import { BUSINESS_BOOTSTRAP_TABLES } from "../bootstrap/business-bootstrap.service";
@@ -66,7 +66,7 @@ async function removeBusinessRows(tx: Transaction, tableIds: string[]): Promise<
 
 export async function seedInitialData(prisma: PrismaClient): Promise<Record<string, unknown>> {
   return prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('internal-multitable:initial-data', 0))`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('gridbase:initial-data', 0))`;
     const [contractsTable, customersTable, standardManagementTable, standardsTable, unitsTable, importsTable, admin] = await Promise.all([
       table(tx, BUSINESS_BOOTSTRAP_TABLES.contracts), table(tx, BUSINESS_BOOTSTRAP_TABLES.customers), table(tx, BUSINESS_BOOTSTRAP_TABLES.standardManagement), table(tx, BUSINESS_BOOTSTRAP_TABLES.standards), table(tx, BUSINESS_BOOTSTRAP_TABLES.units), table(tx, BUSINESS_BOOTSTRAP_TABLES.participantImports), tx.user.findFirst({ where: { isAdmin: true, status: "active", deletedAt: null }, select: { id: true } }),
     ]);

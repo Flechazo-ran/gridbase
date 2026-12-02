@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import type { JsonValue } from "@internal-multitable/shared";
+import type { JsonValue } from "@gridbase/shared";
 
 import { PrismaService } from "../../database/prisma.service";
 import { Prisma } from "../../generated/prisma/client";

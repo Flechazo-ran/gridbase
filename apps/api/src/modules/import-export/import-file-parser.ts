@@ -9,7 +9,7 @@ import type {
   DetectedImportEncoding,
   ImportDelimiter,
   ImportEncoding,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import {

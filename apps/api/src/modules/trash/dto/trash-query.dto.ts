@@ -2,7 +2,7 @@ import { ApiPropertyOptional } from "@nestjs/swagger";
 import { Transform, Type } from "class-transformer";
 import { IsIn, IsInt, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from "class-validator";
 
-import { TRASH_RESOURCE_TYPES, type TrashResourceType } from "@internal-multitable/shared";
+import { TRASH_RESOURCE_TYPES, type TrashResourceType } from "@gridbase/shared";
 
 export class TrashQueryDto {
   @ApiPropertyOptional({ enum: TRASH_RESOURCE_TYPES })

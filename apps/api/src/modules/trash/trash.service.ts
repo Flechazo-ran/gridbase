@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import { isFieldType, type JsonValue, type TrashItemDto, type TrashResourceType } from "@internal-multitable/shared";
+import { isFieldType, type JsonValue, type TrashItemDto, type TrashResourceType } from "@gridbase/shared";
 import { ApiException } from "../../common/api.exception";
 import type { Prisma } from "../../generated/prisma/client";
 import { AuditWriter } from "../audit/audit-writer.service";

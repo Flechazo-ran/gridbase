@@ -10,9 +10,9 @@ Production baseline backups are private bundles under `private/backups/productio
 ## Create and Verify
 
 ```bash
-BACKUP_DATABASE_CONTAINER=internal-multitable-postgres-dev \
-BACKUP_DATABASE_NAME=internal_multitable \
-BACKUP_DATABASE_USER=internal_multitable \
+BACKUP_DATABASE_CONTAINER=gridbase-postgres-dev \
+BACKUP_DATABASE_NAME=gridbase \
+BACKUP_DATABASE_USER=gridbase \
 BACKUP_ATTACHMENT_ROOT=$PWD/storage/attachments \
 pnpm backup:create
 

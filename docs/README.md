@@ -1,8 +1,8 @@
-# 内部多维表格管理系统部署手册
+# GridBase 部署手册
 
 ## 1. 项目介绍
 
-`internal-multitable` 是面向内网业务的多人在线表格管理系统，用于统一管理客户合同、客户、标准、单位和正式参编名单。合同事实保存在“客户合同信息总表”；客户管理表和标准管理表为派生业务视图，不保存重复合同数据。
+`gridbase` 是面向内网业务的多人在线表格管理系统，用于统一管理客户合同、客户、标准、单位和正式参编名单。合同事实保存在“客户合同信息总表”；客户管理表和标准管理表为派生业务视图，不保存重复合同数据。
 
 系统由 Next.js Web、NestJS API、PostgreSQL 和 Nginx 组成。发布包使用 Docker Compose 部署，首次启动会自动执行数据库迁移、创建首个管理员并初始化六个业务入口。
 
@@ -22,10 +22,10 @@
 
 ## 3. 首次部署
 
-将发布包解压到服务器，例如 `/opt/internal-multitable`，进入该目录后创建生产配置：
+将发布包解压到服务器，例如 `/opt/gridbase`，进入该目录后创建生产配置：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 cp .env.production.example .env.production
 chmod 600 .env.production
 ```
@@ -80,7 +80,7 @@ docker compose --env-file .env.production -f docker-compose.prod.yml ps
 在生产服务正常运行时创建备份：
 
 ```bash
-BACKUP_MODE=compose BACKUP_ROOT=/srv/internal-multitable-backups ./scripts/backup.sh
+BACKUP_MODE=compose BACKUP_ROOT=/srv/gridbase-backups ./scripts/backup.sh
 ```
 
 备份包含 PostgreSQL 数据库导出、附件归档、校验和清单文件。建议将备份目录置于发布目录和 Docker 数据卷以外的受控存储，并按照本单位备份策略进行异机保存。
@@ -88,7 +88,7 @@ BACKUP_MODE=compose BACKUP_ROOT=/srv/internal-multitable-backups ./scripts/backu
 验证备份完整性：
 
 ```bash
-BACKUP_ROOT=/srv/internal-multitable-backups ./scripts/backup/verify-backup.sh /srv/internal-multitable-backups/<备份目录>
+BACKUP_ROOT=/srv/gridbase-backups ./scripts/backup/verify-backup.sh /srv/gridbase-backups/<备份目录>
 ```
 
 恢复会要求显式确认，并且默认只能恢复到空的生产目标。使用 `./restore-server.sh <backup> --confirm <backupId>`；生产数据库和附件 Volume 自动从 Compose 配置解析。非空目标只有在明确使用 `--replace --confirm <backupId>` 时才允许替换。

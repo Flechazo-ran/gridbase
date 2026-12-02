@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJECT_DIR="${PROJECT_DIR:-/opt/internal-multitable}"
+PROJECT_DIR="${PROJECT_DIR:-/opt/gridbase}"
 ENV_FILE="${DEPLOY_ENV_FILE:-$PROJECT_DIR/.env.production}"
 COMPOSE_FILE="${DEPLOY_COMPOSE_FILE:-$PROJECT_DIR/docker-compose.prod.yml}"
 STATE_FILE="${DEPLOY_STATE_FILE:-$PROJECT_DIR/private/deployment-state.json}"

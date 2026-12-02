@@ -453,12 +453,12 @@ deployment_start_service() {
   if [[ "$service" == "api" ]]; then
     (
       cd "$DEPLOY_ROOT"
-      exec env API_PORT="$API_PORT" WEB_ORIGIN="$WEB_ORIGIN" pnpm --filter @internal-multitable/api start
+      exec env API_PORT="$API_PORT" WEB_ORIGIN="$WEB_ORIGIN" pnpm --filter @gridbase/api start
     ) >> "$log_file" 2>&1 < /dev/null &
   else
     (
       cd "$DEPLOY_ROOT"
-      exec env WEB_PORT="$WEB_PORT" API_ORIGIN="$API_ORIGIN" pnpm --filter @internal-multitable/web start
+      exec env WEB_PORT="$WEB_PORT" API_ORIGIN="$API_ORIGIN" pnpm --filter @gridbase/web start
     ) >> "$log_file" 2>&1 < /dev/null &
   fi
   launcher_pid=$!

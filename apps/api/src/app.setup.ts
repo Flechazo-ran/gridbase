@@ -44,8 +44,8 @@ export function configureApp(app: INestApplication): void {
 
   if (isSwaggerEnabled()) {
     const swaggerConfig = new DocumentBuilder()
-      .setTitle("Internal Multitable API")
-      .setDescription("Internal multitable management API")
+      .setTitle("GridBase API")
+      .setDescription("GridBase API")
       .setVersion("0.1.0")
       .addCookieAuth(
         authConfig.cookieName,

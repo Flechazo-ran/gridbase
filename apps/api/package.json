@@ -1,6 +1,6 @@
 {
-  "name": "@internal-multitable/api",
-  "version": "1.0.0",
+  "name": "@gridbase/api",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "nest start --watch",
@@ -51,9 +51,9 @@
   "dependencies": {
     "@fast-csv/format": "^5.0.7",
     "@fast-csv/parse": "^5.0.7",
-    "@internal-multitable/business-configs-customer-contract-standard": "workspace:*",
-    "@internal-multitable/formula-engine": "workspace:*",
-    "@internal-multitable/shared": "workspace:*",
+    "@gridbase/business-configs-customer-contract-standard": "workspace:*",
+    "@gridbase/formula-engine": "workspace:*",
+    "@gridbase/shared": "workspace:*",
     "@nestjs/common": "11.1.9",
     "@nestjs/core": "11.1.9",
     "@nestjs/platform-express": "11.1.9",

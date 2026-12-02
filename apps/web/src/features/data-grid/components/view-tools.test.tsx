@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { fireEvent, render, screen } from "@testing-library/react";
-import type { FieldDefinition } from "@internal-multitable/shared";
+import type { FieldDefinition } from "@gridbase/shared";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

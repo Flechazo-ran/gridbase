@@ -1,4 +1,4 @@
-# Internal Multitable Production Operations
+# GridBase Production Operations
 
 This directory contains the current production workflow. Historical delivery reports and stage handoff logs are intentionally not active documentation.
 

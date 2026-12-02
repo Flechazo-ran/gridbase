@@ -17,4 +17,4 @@ printf 'Database available\n\n'
 "$SCRIPT_DIR/start_api.sh"
 "$SCRIPT_DIR/start_web.sh"
 
-printf '\nInternal Multitable is available at:\n%s/login\n' "${PUBLIC_WEB_URL%/}"
+printf '\nGridBase is available at:\n%s/login\n' "${PUBLIC_WEB_URL%/}"

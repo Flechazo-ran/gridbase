@@ -61,10 +61,10 @@ export default function LoginPage() {
         <div className="login-brand-panel-content">
           <div className="login-brand-lockup">
             <BrandIcon className="login-brand-icon" />
-            <Typography.Text strong>客户合同管理系统</Typography.Text>
+            <Typography.Text strong>GridBase</Typography.Text>
           </div>
           <div className="login-brand-copy">
-            <p className="login-brand-eyebrow">内部业务数据管理平台</p>
+            <p className="login-brand-eyebrow">开源多维表格系统</p>
             <p className="login-brand-description">
               集中管理客户合同、标准信息与单位业务数据，支持团队协同处理日常工作。
             </p>

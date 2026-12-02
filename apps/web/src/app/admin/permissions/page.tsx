@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   TABLE_PERMISSIONS,
   type TablePermission,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { AdminRoute } from "../../../components/admin-route";
 import { AdminShell } from "../../../components/admin-shell";

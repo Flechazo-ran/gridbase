@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import type { FieldDefinition, FieldType, JsonValue, TableRecordDto } from "@internal-multitable/shared";
+import type { FieldDefinition, FieldType, JsonValue, TableRecordDto } from "@gridbase/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { cellEditorRegistry } from "../editors/cell-editors";

@@ -40,7 +40,7 @@ import {
   type FormulaFieldConfig,
   type FormulaResultType,
   type RollupAggregation,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { useAuth } from "../../../auth/auth-context";
 import { AdminRoute } from "../../../components/admin-route";

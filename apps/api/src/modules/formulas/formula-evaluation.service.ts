@@ -6,8 +6,8 @@ import {
   parseFormula,
   type FormulaAstNode,
   type FormulaValue,
-} from "@internal-multitable/formula-engine";
-import type { FormulaFieldConfig, FormulaRuntimeError, JsonValue } from "@internal-multitable/shared";
+} from "@gridbase/formula-engine";
+import type { FormulaFieldConfig, FormulaRuntimeError, JsonValue } from "@gridbase/shared";
 
 import type { Prisma } from "../../generated/prisma/client";
 import type { RecordField, StoredRecord } from "../records/records.repository";

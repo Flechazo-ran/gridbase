@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-formulas_database="internal_multitable_formulas_perf"
+formulas_database="gridbase_formulas_perf"
 set -a
 source .env
 set +a
 formulas_database_url="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${formulas_database}?schema=public"
 cleanup() {
-  docker exec internal-multitable-postgres-dev psql -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${formulas_database} WITH (FORCE);" >/dev/null || true
+  docker exec gridbase-postgres-dev psql -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${formulas_database} WITH (FORCE);" >/dev/null || true
 }
 trap cleanup EXIT
 cleanup
-docker exec internal-multitable-postgres-dev psql -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${formulas_database};" >/dev/null
+docker exec gridbase-postgres-dev psql -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${formulas_database};" >/dev/null
 export DATABASE_URL="${formulas_database_url}"
 export NODE_ENV=test
 export SESSION_SECRET="$(openssl rand -hex 32)"
@@ -20,6 +20,6 @@ export SESSION_TTL_HOURS=12
 export PASSWORD_MIN_LENGTH=10
 export LOGIN_RATE_LIMIT_MAX=100
 export LOGIN_RATE_LIMIT_WINDOW_MS=1000
-pnpm --filter @internal-multitable/api db:deploy
-pnpm --filter @internal-multitable/api db:seed
-pnpm --filter @internal-multitable/api test:formulas:performance
+pnpm --filter @gridbase/api db:deploy
+pnpm --filter @gridbase/api db:seed
+pnpm --filter @gridbase/api test:formulas:performance

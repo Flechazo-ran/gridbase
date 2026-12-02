@@ -4,7 +4,7 @@ import {
   CUSTOMER_CONTRACT_STANDARD,
   contractFields,
   participantFields,
-} from "@internal-multitable/business-configs-customer-contract-standard";
+} from "@gridbase/business-configs-customer-contract-standard";
 
 export const LEGACY_MIGRATION_MAPPING_VERSION = "legacy-migration-v2";
 export const DEFAULT_LEGACY_SOURCE = "private/legacy-feishu/客户合同与标准参编管理.base";

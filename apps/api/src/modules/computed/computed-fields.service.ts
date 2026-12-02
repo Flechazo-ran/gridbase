@@ -4,7 +4,7 @@ import type {
   ComputedFieldError,
   JsonValue,
   RollupAggregation,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import type { Prisma } from "../../generated/prisma/client";
 import type { AuthUserDto } from "../auth/auth.types";

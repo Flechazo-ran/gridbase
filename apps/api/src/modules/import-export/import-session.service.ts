@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { HttpStatus, Injectable, OnModuleDestroy } from "@nestjs/common";
 
-import type { ImportFileType } from "@internal-multitable/shared";
+import type { ImportFileType } from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import {

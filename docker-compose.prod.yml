@@ -1,4 +1,4 @@
-name: ${COMPOSE_PROJECT_NAME:-internal-multitable-prod}
+name: ${COMPOSE_PROJECT_NAME:-gridbase-prod}
 
 services:
   postgres:
@@ -21,7 +21,7 @@ services:
       options: { max-size: "10m", max-file: "3" }
 
   migrate:
-    image: internal-multitable/api-migrate:${IMAGE_TAG:?IMAGE_TAG is required}
+    image: gridbase/api-migrate:${IMAGE_TAG:?IMAGE_TAG is required}
     pull_policy: build
     build:
       context: .
@@ -37,7 +37,7 @@ services:
     logging: *default-logging
 
   seed:
-    image: internal-multitable/api-migrate:${IMAGE_TAG:?IMAGE_TAG is required}
+    image: gridbase/api-migrate:${IMAGE_TAG:?IMAGE_TAG is required}
     pull_policy: build
     build:
       context: .
@@ -46,13 +46,13 @@ services:
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
-    command: ["pnpm", "--filter", "@internal-multitable/api", "db:seed"]
+    command: ["pnpm", "--filter", "@gridbase/api", "db:seed"]
     restart: "no"
     networks: [backend]
     logging: *default-logging
 
   business-bootstrap:
-    image: internal-multitable/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    image: gridbase/api:${IMAGE_TAG:?IMAGE_TAG is required}
     pull_policy: build
     build:
       context: .
@@ -71,7 +71,7 @@ services:
 
   initial-data:
     profiles: ["initial-data"]
-    image: internal-multitable/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    image: gridbase/api:${IMAGE_TAG:?IMAGE_TAG is required}
     pull_policy: build
     build:
       context: .
@@ -86,7 +86,7 @@ services:
     logging: *default-logging
 
   storage-init:
-    image: internal-multitable/api-storage-init:${IMAGE_TAG:?IMAGE_TAG is required}
+    image: gridbase/api-storage-init:${IMAGE_TAG:?IMAGE_TAG is required}
     pull_policy: build
     build:
       context: .
@@ -100,7 +100,7 @@ services:
     logging: *default-logging
 
   api:
-    image: internal-multitable/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    image: gridbase/api:${IMAGE_TAG:?IMAGE_TAG is required}
     pull_policy: build
     build:
       context: .
@@ -135,7 +135,7 @@ services:
     logging: *default-logging
 
   web:
-    image: internal-multitable/web:${WEB_IMAGE_TAG:-${IMAGE_TAG:?IMAGE_TAG is required}}
+    image: gridbase/web:${WEB_IMAGE_TAG:-${IMAGE_TAG:?IMAGE_TAG is required}}
     pull_policy: build
     build:
       context: .

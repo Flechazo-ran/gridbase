@@ -68,7 +68,7 @@ export function WorkspaceHome() {
       <header className="workspace-header">
         <div className="workspace-brand">
           <BrandIcon />
-          <Typography.Text strong>客户合同管理系统</Typography.Text>
+          <Typography.Text strong>GridBase</Typography.Text>
         </div>
       </header>
       <main className="workspace-zero-state">

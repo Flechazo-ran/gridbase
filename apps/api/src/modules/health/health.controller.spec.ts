@@ -27,7 +27,7 @@ describe("GET /api/health", () => {
       .get("/api/health")
       .expect(200)
       .expect({
-        service: "internal-multitable-api",
+        service: "gridbase-api",
         status: "ok",
       });
   });

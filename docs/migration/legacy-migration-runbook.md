@@ -4,7 +4,7 @@
 
 Run from the repository root. The only authorized source is the ignored file at `private/legacy-feishu/客户合同与标准参编管理.base`.
 
-Legacy migration preview commands must not target `internal_multitable`. The dry-run writer independently rejects database names that do not end in `legacy_migration_preview` or `legacy_migration_dryrun`. Legacy migration commit formal commands use a separate explicit commit path and must never be substituted for Legacy migration preview commands.
+Legacy migration preview commands must not target `gridbase`. The dry-run writer independently rejects database names that do not end in `legacy_migration_preview` or `legacy_migration_dryrun`. Legacy migration commit formal commands use a separate explicit commit path and must never be substituted for Legacy migration preview commands.
 
 ## 1. Baseline
 
@@ -59,7 +59,7 @@ pnpm migration:legacy:dry-run
 pnpm migration:legacy:verify
 ```
 
-The first command recreates only `internal_multitable_legacy_migration_dryrun`, deploys Generic migrations, seeds a disposable admin, explicitly applies the Business configuration business manifest and writes only `READY` rows. The database remains available for human inspection.
+The first command recreates only `gridbase_legacy_migration_dryrun`, deploys Generic migrations, seeds a disposable admin, explicitly applies the Business configuration business manifest and writes only `READY` rows. The database remains available for human inspection.
 
 The verify command is read-only and confirms:
 
@@ -86,7 +86,7 @@ pnpm db:rebuild:verify
 pnpm business:ccs:verify
 ```
 
-The integration test uses an isolated synthetic fixture and cleans `internal_multitable_legacy_migration_preview`. Real source reports and the real dry-run DB are not committed.
+The integration test uses an isolated synthetic fixture and cleans `gridbase_legacy_migration_preview`. Real source reports and the real dry-run DB are not committed.
 
 ## 6. Human review gate
 

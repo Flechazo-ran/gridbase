@@ -24,7 +24,7 @@ function verifyLocalDockerTarget(databaseUrl: string | undefined): boolean {
   try {
     const raw = execFileSync(
       "docker",
-      ["inspect", "internal-multitable-postgres-dev", "--format", "{{json .}}"],
+      ["inspect", "gridbase-postgres-dev", "--format", "{{json .}}"],
       { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
     );
     const inspected = JSON.parse(raw) as {
@@ -35,7 +35,7 @@ function verifyLocalDockerTarget(databaseUrl: string | undefined): boolean {
     const labels = inspected.Config?.Labels ?? {};
     const ports = inspected.NetworkSettings?.Ports?.["5432/tcp"] ?? [];
     return inspected.State?.Running === true
-      && labels["com.docker.compose.project"] === "internal-multitable-dev"
+      && labels["com.docker.compose.project"] === "gridbase-dev"
       && labels["com.docker.compose.service"] === "postgres"
       && resolve(labels["com.docker.compose.project.working_dir"] ?? "") === projectRoot
       && ports.some((port) => port.HostPort === expectedPort);
@@ -57,7 +57,7 @@ async function main(): Promise<void> {
     const databaseIdentity = await prisma.$queryRaw<Array<{ database: string }>>`
       SELECT current_database() AS database
     `;
-    if (databaseIdentity[0]?.database !== "internal_multitable") {
+    if (databaseIdentity[0]?.database !== "gridbase") {
       throw new Error("BLOCKED_UNSAFE_PASSWORD_RESET_TARGET: connected database identity mismatch");
     }
     const results = await resetLocalPasswords(prisma);

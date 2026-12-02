@@ -1,6 +1,6 @@
-# Internal Multitable Server Operation Guide
+# GridBase Server Operation Guide
 
-This guide is for the direct-port test deployment of Internal Multitable on an internal server. It adds operational scripts only; it does not change business data, database schema, or application behavior.
+This guide is for the direct-port test deployment of GridBase on an internal server. It adds operational scripts only; it does not change business data, database schema, or application behavior.
 
 ## 1. System Components
 

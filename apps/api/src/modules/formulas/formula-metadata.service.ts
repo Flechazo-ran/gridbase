@@ -6,8 +6,8 @@ import {
   parseFormula,
   type FormulaAstNode,
   type FormulaValueType,
-} from "@internal-multitable/formula-engine";
-import type { FormulaDependencyDto, FormulaFieldConfig, FormulaResultType } from "@internal-multitable/shared";
+} from "@gridbase/formula-engine";
+import type { FormulaDependencyDto, FormulaFieldConfig, FormulaResultType } from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import type { Prisma } from "../../generated/prisma/client";

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-computed_e2e_database="internal_multitable_computed_e2e"
+computed_e2e_database="gridbase_computed_e2e"
 test_e2e_api_origin="${API_ORIGIN:-}"
 test_e2e_web_origin="${WEB_ORIGIN:-}"
 test_e2e_api_port="${API_PORT:-}"
@@ -50,17 +50,17 @@ export COMPUTED_E2E_SOURCE_TABLE_NAME="Computed fields Source ${computed_e2e_suf
 export COMPUTED_E2E_TARGET_TABLE_NAME="Computed fields Target ${computed_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${computed_e2e_database} WITH (FORCE);" >/dev/null
+  docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${computed_e2e_database} WITH (FORCE);" >/dev/null
 }
 
 cleanup() {
-  pnpm --filter @internal-multitable/api e2e:fixtures cleanup >/dev/null || true
+  pnpm --filter @gridbase/api e2e:fixtures cleanup >/dev/null || true
   drop_database
   rm -rf apps/web/.next-computed-e2e
 }
 
 trap cleanup EXIT
 drop_database
-docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${computed_e2e_database};" >/dev/null
-pnpm --filter @internal-multitable/api db:deploy
+docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${computed_e2e_database};" >/dev/null
+pnpm --filter @gridbase/api db:deploy
 pnpm exec playwright test tests/e2e/computed.spec.ts

@@ -263,7 +263,7 @@ export class BusinessBootstrapService {
 
   async run(): Promise<BusinessBootstrapVerification> {
     await this.prisma.$transaction(async (tx) => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('internal-multitable:business-bootstrap', 0))`;
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('gridbase:business-bootstrap', 0))`;
       const admin = await tx.user.findFirst({ where: { isAdmin: true, status: "active", deletedAt: null }, orderBy: [{ createdAt: "asc" }, { id: "asc" }] });
       if (!admin) throw new Error("business bootstrap requires an active administrator; run db:seed first");
 

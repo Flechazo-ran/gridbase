@@ -1,4 +1,4 @@
-import type { JsonValue } from "@internal-multitable/shared";
+import type { JsonValue } from "@gridbase/shared";
 
 import type { Prisma } from "../generated/prisma/client";
 

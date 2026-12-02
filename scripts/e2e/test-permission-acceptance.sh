@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-permissions_e2e_database="internal_multitable_permissions_browser_test"
+permissions_e2e_database="gridbase_permissions_browser_test"
 permissions_e2e_api_port="${TEST_E2E_API_PORT:-3091}"
 permissions_e2e_web_port="${TEST_E2E_WEB_PORT:-3090}"
-permissions_e2e_storage="$(mktemp -d /private/tmp/internal_multitable_permissions_browser_storage.XXXXXX)"
+permissions_e2e_storage="$(mktemp -d /private/tmp/gridbase_permissions_browser_storage.XXXXXX)"
 permissions_e2e_suffix="$(openssl rand -hex 6)"
 
 set -a
@@ -35,7 +35,7 @@ export PERMISSIONS_E2E_TABLE_A_NAME="permissions_table_a_${permissions_e2e_suffi
 export PERMISSIONS_E2E_TABLE_B_NAME="permissions_table_b_${permissions_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev \
+  docker exec gridbase-postgres-dev \
     psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
     -c "DROP DATABASE IF EXISTS ${permissions_e2e_database} WITH (FORCE);" >/dev/null
 }
@@ -48,10 +48,10 @@ cleanup() {
 
 trap cleanup EXIT
 drop_database
-docker exec internal-multitable-postgres-dev \
+docker exec gridbase-postgres-dev \
   psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
   -c "CREATE DATABASE ${permissions_e2e_database};" >/dev/null
 pnpm db:deploy
-pnpm --filter @internal-multitable/api db:seed
-pnpm --filter @internal-multitable/api exec tsx test/e2e/permissions-permission-browser-fixtures.ts
+pnpm --filter @gridbase/api db:seed
+pnpm --filter @gridbase/api exec tsx test/e2e/permissions-permission-browser-fixtures.ts
 pnpm exec playwright test tests/e2e/permissions-permission-acceptance.spec.ts

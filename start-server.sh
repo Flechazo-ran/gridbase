@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="${PROJECT_DIR:-/opt/internal-multitable}"
+PROJECT_DIR="${PROJECT_DIR:-/opt/gridbase}"
 ENV_FILE="$PROJECT_DIR/.env.production"
 COMPOSE_FILE="$PROJECT_DIR/docker-compose.prod.yml"
 STATE_FILE="${DEPLOY_STATE_FILE:-$PROJECT_DIR/private/deployment-state.json}"
@@ -40,7 +40,7 @@ if [[ -f "$STATE_FILE" ]]; then
   [[ "$state_tags" == "$configured_tag $configured_web_tag" ]] || { echo "错误：应用镜像标签与 deployment state 不一致"; exit 1; }
 fi
 
-echo "========== 日常启动 internal-multitable =========="
+echo "========== 日常启动 gridbase =========="
 echo "Release IMAGE_TAG: $release_tag"
 echo "只启动 postgres/api/web/nginx；不会 build、migration、seed 或 bootstrap。"
 

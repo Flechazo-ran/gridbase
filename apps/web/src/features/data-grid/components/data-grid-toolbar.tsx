@@ -13,7 +13,7 @@ import {
   MoreOutlined,
 } from "@ant-design/icons";
 import { Button, Dropdown, Input, Tooltip } from "antd";
-import type { EffectiveTablePermission } from "@internal-multitable/shared";
+import type { EffectiveTablePermission } from "@gridbase/shared";
 
 
 interface DataGridToolbarProps {

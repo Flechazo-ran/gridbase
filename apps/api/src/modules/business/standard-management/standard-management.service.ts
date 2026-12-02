@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import { AGGREGATE_SORT_KEYS, type AggregateSortKey, type JsonValue, type RecordListResponse, type RelationDisplayState } from "@internal-multitable/shared";
+import { AGGREGATE_SORT_KEYS, type AggregateSortKey, type JsonValue, type RecordListResponse, type RelationDisplayState } from "@gridbase/shared";
 
 import { ApiException } from "../../../common/api.exception";
 import { normalizeBusinessRelationText } from "../../../business/business-relation-matching";

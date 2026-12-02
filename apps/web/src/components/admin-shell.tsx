@@ -33,7 +33,7 @@ export function AdminShell({
       <header className="workspace-header admin-header">
         <Link className="workspace-brand" href="/">
           <BrandIcon />
-          <Typography.Text strong>客户合同管理系统</Typography.Text>
+          <Typography.Text strong>GridBase</Typography.Text>
         </Link>
         <nav className="admin-nav" aria-label="系统管理">
           <Link

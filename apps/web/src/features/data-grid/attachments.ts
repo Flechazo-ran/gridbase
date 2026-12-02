@@ -3,7 +3,7 @@ import type {
   AttachmentMutationResponse,
   JsonValue,
   TableRecordDto,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 export function attachmentValues(value: JsonValue | undefined): AttachmentDto[] {
   if (!Array.isArray(value)) return [];

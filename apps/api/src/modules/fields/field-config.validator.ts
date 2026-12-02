@@ -4,7 +4,7 @@ import {
   ROLLUP_AGGREGATIONS,
   type BasicEditableFieldType,
   type RollupAggregation,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import { FormulaFieldConfigValidator } from "../formulas/formula-field-config.validator";

@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { AttachmentDto, FieldDefinition, TableRecordDto } from "@internal-multitable/shared";
+import type { AttachmentDto, FieldDefinition, TableRecordDto } from "@gridbase/shared";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

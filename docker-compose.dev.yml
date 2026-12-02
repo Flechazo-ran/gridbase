@@ -1,13 +1,13 @@
-name: internal-multitable-dev
+name: gridbase-dev
 
 services:
   postgres:
     image: postgres:18.3-bookworm
-    container_name: internal-multitable-postgres-dev
+    container_name: gridbase-postgres-dev
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-internal_multitable}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-internal_multitable_dev_password}
-      POSTGRES_USER: ${POSTGRES_USER:-internal_multitable}
+      POSTGRES_DB: ${POSTGRES_DB:-gridbase}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gridbase_dev_password}
+      POSTGRES_USER: ${POSTGRES_USER:-gridbase}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -16,7 +16,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "pg_isready -U ${POSTGRES_USER:-internal_multitable} -d ${POSTGRES_DB:-internal_multitable}",
+          "pg_isready -U ${POSTGRES_USER:-gridbase} -d ${POSTGRES_DB:-gridbase}",
         ]
       interval: 5s
       timeout: 5s
@@ -25,4 +25,4 @@ services:
 
 volumes:
   postgres_data:
-    name: internal_multitable_postgres_data
+    name: gridbase_postgres_data

@@ -23,7 +23,7 @@ import {
   type ExportScope,
   type ImportDelimiter,
   type ImportEncoding,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { MAX_IMPORT_COLUMNS, MAX_IMPORT_HEADER_ROW } from "../import-export.constants";
 

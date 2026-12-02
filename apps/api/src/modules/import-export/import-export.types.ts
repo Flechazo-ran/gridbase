@@ -3,7 +3,7 @@ import type {
   DetectedImportEncoding,
   ImportFileType,
   RecordData,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import type { RecordField } from "../records/records.repository";
 

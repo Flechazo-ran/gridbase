@@ -24,8 +24,8 @@ import {
   Typography,
 } from "antd";
 import dayjs from "dayjs";
-import type { ConditionalFillRule, FieldDefinition, FillColor, FilterOperator, JsonValue, ViewFilter, ViewGroup, ViewSort } from "@internal-multitable/shared";
-import { FILL_COLORS, GROUPABLE_FIELD_TYPES, MAX_VIEW_GROUPS, SORTABLE_FIELD_TYPES, VIEW_FILTER_OPERATORS } from "@internal-multitable/shared";
+import type { ConditionalFillRule, FieldDefinition, FillColor, FilterOperator, JsonValue, ViewFilter, ViewGroup, ViewSort } from "@gridbase/shared";
+import { FILL_COLORS, GROUPABLE_FIELD_TYPES, MAX_VIEW_GROUPS, SORTABLE_FIELD_TYPES, VIEW_FILTER_OPERATORS } from "@gridbase/shared";
 import { useEffect, useMemo, useState } from "react";
 
 import { fieldsApi } from "../../../services/api-client";

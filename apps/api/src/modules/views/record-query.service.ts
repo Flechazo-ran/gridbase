@@ -9,7 +9,7 @@ import {
   type JsonValue,
   type RecordListResponse,
   type SortDirection,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import { Prisma, type Prisma as PrismaTypes } from "../../generated/prisma/client";

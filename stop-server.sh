@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="${PROJECT_DIR:-/opt/internal-multitable}"
+PROJECT_DIR="${PROJECT_DIR:-/opt/gridbase}"
 ENV_FILE="$PROJECT_DIR/.env.production"
 COMPOSE_FILE="$PROJECT_DIR/docker-compose.prod.yml"
 
@@ -17,7 +17,7 @@ if [ ! -f "$COMPOSE_FILE" ]; then
   exit 1
 fi
 
-echo "========== 停止 internal-multitable =========="
+echo "========== 停止 gridbase =========="
 echo "仅停止 Compose 服务；不会删除容器、数据库 Volume 或附件 Volume。"
 
 docker compose \

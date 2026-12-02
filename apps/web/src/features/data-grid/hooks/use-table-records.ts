@@ -5,7 +5,7 @@ import type {
   RecordQueryRequest,
   RecordData,
   TableRecordDto,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { recordsApi } from "../../../services/api-client";

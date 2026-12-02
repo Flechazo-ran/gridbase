@@ -2,7 +2,7 @@ import { ApiProperty } from "@nestjs/swagger";
 import { IsArray, IsString, ValidateNested } from "class-validator";
 import { Type } from "class-transformer";
 
-import type { TablePermission } from "@internal-multitable/shared";
+import type { TablePermission } from "@gridbase/shared";
 
 export class TablePermissionInputDto {
   @ApiProperty({ format: "uuid" })

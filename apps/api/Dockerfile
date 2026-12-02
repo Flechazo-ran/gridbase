@@ -23,18 +23,18 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store,sharing=locked \
 FROM dependencies AS builder
 COPY . .
 ENV DATABASE_URL=postgresql://build:build@localhost:5432/build?schema=public
-RUN pnpm --filter @internal-multitable/shared build \
-  && pnpm --filter @internal-multitable/formula-engine build \
-  && pnpm --filter @internal-multitable/business-configs-customer-contract-standard build \
-  && pnpm --filter @internal-multitable/api db:generate \
-  && pnpm --filter @internal-multitable/api build
+RUN pnpm --filter @gridbase/shared build \
+  && pnpm --filter @gridbase/formula-engine build \
+  && pnpm --filter @gridbase/business-configs-customer-contract-standard build \
+  && pnpm --filter @gridbase/api db:generate \
+  && pnpm --filter @gridbase/api build
 
 FROM builder AS production-dependencies
-RUN pnpm --config.inject-workspace-packages=true --filter @internal-multitable/api deploy --prod /production/api
+RUN pnpm --config.inject-workspace-packages=true --filter @gridbase/api deploy --prod /production/api
 
 FROM builder AS migration
 ENV NODE_ENV=production
-CMD ["pnpm", "--filter", "@internal-multitable/api", "db:deploy"]
+CMD ["pnpm", "--filter", "@gridbase/api", "db:deploy"]
 
 FROM ${NODE_IMAGE} AS runtime
 WORKDIR /app

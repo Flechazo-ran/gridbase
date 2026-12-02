@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { FieldDefinition, GridViewDto } from "@internal-multitable/shared";
+import type { FieldDefinition, GridViewDto } from "@gridbase/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TableWorkspace } from "./table-workspace";

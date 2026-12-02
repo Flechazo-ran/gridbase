@@ -28,8 +28,8 @@ import type {
   TrashListResponse,
   TrashResourceType,
   PersonalViewDto,
-} from "@internal-multitable/shared";
-import type { RelationOptionDto } from "@internal-multitable/shared";
+} from "@gridbase/shared";
+import type { RelationOptionDto } from "@gridbase/shared";
 
 export interface AuthUser {
   id: string;
@@ -68,7 +68,7 @@ export interface PermissionMatrix {
 export type ManagedTable = TableDefinition;
 export type ManagedField = FieldDefinition;
 export type ManagedFieldOption = FieldOptionDefinition;
-export type ManagedView = import("@internal-multitable/shared").GridViewDto;
+export type ManagedView = import("@gridbase/shared").GridViewDto;
 
 interface ApiErrorPayload {
   code?: unknown;
@@ -739,10 +739,10 @@ export const viewsApi = {
   },
 
   savePersonal(tableId: string, input: {
-    config: import("@internal-multitable/shared").ViewConfig;
-    filters: import("@internal-multitable/shared").ViewFilter[];
-    sorts: import("@internal-multitable/shared").ViewSort[];
-    groups: import("@internal-multitable/shared").ViewGroup[];
+    config: import("@gridbase/shared").ViewConfig;
+    filters: import("@gridbase/shared").ViewFilter[];
+    sorts: import("@gridbase/shared").ViewSort[];
+    groups: import("@gridbase/shared").ViewGroup[];
   }): Promise<PersonalViewDto> {
     return apiRequest<PersonalViewDto>(`/tables/${tableId}/personal-view`, {
       method: "PUT",
@@ -756,10 +756,10 @@ export const viewsApi = {
 
   create(tableId: string, input: {
     name: string;
-    config?: import("@internal-multitable/shared").ViewConfig;
-    filters?: import("@internal-multitable/shared").ViewFilter[];
-    sorts?: import("@internal-multitable/shared").ViewSort[];
-    groups?: import("@internal-multitable/shared").ViewGroup[];
+    config?: import("@gridbase/shared").ViewConfig;
+    filters?: import("@gridbase/shared").ViewFilter[];
+    sorts?: import("@gridbase/shared").ViewSort[];
+    groups?: import("@gridbase/shared").ViewGroup[];
   }): Promise<ManagedView> {
     return apiRequest<ManagedView>(`/tables/${tableId}/views`, {
       method: "POST",
@@ -769,10 +769,10 @@ export const viewsApi = {
 
   update(viewId: string, input: {
     name?: string;
-    config?: import("@internal-multitable/shared").ViewConfig;
-    filters?: import("@internal-multitable/shared").ViewFilter[];
-    sorts?: import("@internal-multitable/shared").ViewSort[];
-    groups?: import("@internal-multitable/shared").ViewGroup[];
+    config?: import("@gridbase/shared").ViewConfig;
+    filters?: import("@gridbase/shared").ViewFilter[];
+    sorts?: import("@gridbase/shared").ViewSort[];
+    groups?: import("@gridbase/shared").ViewGroup[];
   }): Promise<ManagedView> {
     return apiRequest<ManagedView>(`/views/${viewId}`, {
       method: "PATCH",

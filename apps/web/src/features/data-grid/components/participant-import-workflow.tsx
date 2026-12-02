@@ -2,7 +2,7 @@
 
 import { LoadingOutlined, UploadOutlined } from "@ant-design/icons";
 import { Alert, Button, Input, Segmented, Select, Spin, Typography, Upload } from "antd";
-import type { FieldDefinition, TableRecordDto } from "@internal-multitable/shared";
+import type { FieldDefinition, TableRecordDto } from "@gridbase/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {

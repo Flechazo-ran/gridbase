@@ -6,7 +6,7 @@ import type { ColumnsType } from "antd/es/table";
 import dayjs, { type Dayjs } from "dayjs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { AUDIT_ACTIONS, type AuditAction, type AuditLogDetailDto, type AuditLogDto, type AuditResourceType } from "@internal-multitable/shared";
+import { AUDIT_ACTIONS, type AuditAction, type AuditLogDetailDto, type AuditLogDto, type AuditResourceType } from "@gridbase/shared";
 import { AdminRoute } from "../../../components/admin-route";
 import { AdminShell } from "../../../components/admin-shell";
 import { ApiClientError, auditApi, tablesApi, usersApi, type ManagedTable, type ManagedUser } from "../../../services/api-client";

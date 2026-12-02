@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { render, screen } from "@testing-library/react";
-import type { FieldDefinition } from "@internal-multitable/shared";
+import type { FieldDefinition } from "@gridbase/shared";
 import { describe, expect, it } from "vitest";
 
 import { renderCellValue, serializeCellValue } from "./cell-renderers";

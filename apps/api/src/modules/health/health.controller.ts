@@ -2,7 +2,7 @@ import { Controller, Get } from "@nestjs/common";
 import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 export interface HealthResponse {
-  service: "internal-multitable-api";
+  service: "gridbase-api";
   status: "ok";
 }
 
@@ -14,14 +14,14 @@ export class HealthController {
   @ApiOkResponse({
     schema: {
       example: {
-        service: "internal-multitable-api",
+        service: "gridbase-api",
         status: "ok",
       },
     },
   })
   getHealth(): HealthResponse {
     return {
-      service: "internal-multitable-api",
+      service: "gridbase-api",
       status: "ok",
     };
   }

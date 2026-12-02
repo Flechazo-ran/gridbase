@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import type { JsonValue } from "@internal-multitable/shared";
+import type { JsonValue } from "@gridbase/shared";
 
 import { normalizeBusinessRelationText } from "../../../business/business-relation-matching";
 import { ApiException } from "../../../common/api.exception";

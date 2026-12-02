@@ -1,5 +1,5 @@
 import { Checkbox, DatePicker, Input, Select } from "antd";
-import type { BasicEditableFieldType, FieldDefinition, JsonValue, RelationDisplayState } from "@internal-multitable/shared";
+import type { BasicEditableFieldType, FieldDefinition, JsonValue, RelationDisplayState } from "@gridbase/shared";
 import dayjs from "dayjs";
 import { useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 

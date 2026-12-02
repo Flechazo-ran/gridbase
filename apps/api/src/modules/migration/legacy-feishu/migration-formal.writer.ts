@@ -3,7 +3,7 @@ import { createReadStream, existsSync } from "node:fs";
 import { stat } from "node:fs/promises";
 import { dirname, resolve, sep } from "node:path";
 
-import type { GridViewDto, JsonValue } from "@internal-multitable/shared";
+import type { GridViewDto, JsonValue } from "@gridbase/shared";
 
 import { PrismaService } from "../../../database/prisma.service";
 import type { Prisma } from "../../../generated/prisma/client";

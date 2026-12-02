@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import type { AuditAction } from "@internal-multitable/shared";
+import type { AuditAction } from "@gridbase/shared";
 import type { Prisma } from "../../generated/prisma/client";
 import { PrismaService } from "../../database/prisma.service";
 

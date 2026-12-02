@@ -4,7 +4,7 @@ import {
   isFieldType,
   isPrimaryFieldAllowedType,
   type TablePermission,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import type { Prisma } from "../../generated/prisma/client";

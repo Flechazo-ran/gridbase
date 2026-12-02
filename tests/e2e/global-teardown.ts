@@ -9,7 +9,7 @@ export default function globalTeardown(): void {
   }
   execFileSync(
     "pnpm",
-    ["--filter", "@internal-multitable/api", "e2e:fixtures", "cleanup"],
+    ["--filter", "@gridbase/api", "e2e:fixtures", "cleanup"],
     { stdio: "inherit" },
   );
 }

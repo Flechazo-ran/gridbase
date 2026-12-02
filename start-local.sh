@@ -171,9 +171,9 @@ fi
 trap 'rmdir "$lock_dir" 2>/dev/null || true' EXIT
 
 if (( web_existing == 1 && api_existing == 1 )); then
-  heading="internal-multitable 已经运行"
+  heading="gridbase 已经运行"
 else
-  heading="internal-multitable 启动成功"
+  heading="gridbase 启动成功"
 fi
 
 cat <<EOF

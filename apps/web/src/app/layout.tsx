@@ -6,8 +6,8 @@ import "./globals.css";
 import { AppProviders } from "./providers";
 
 export const metadata: Metadata = {
-  title: "客户合同管理系统",
-  description: "internal-multitable application scaffold",
+  title: "GridBase",
+  description: "gridbase application scaffold",
   icons: {
     icon: [{ url: "/brand/app-icon.png", type: "image/png" }],
     shortcut: "/brand/app-icon.png",

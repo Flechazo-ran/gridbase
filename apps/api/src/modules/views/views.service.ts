@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import type { GridViewDto, JsonValue, PersonalViewDto, ViewConfig } from "@internal-multitable/shared";
+import type { GridViewDto, JsonValue, PersonalViewDto, ViewConfig } from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import type { Prisma } from "../../generated/prisma/client";

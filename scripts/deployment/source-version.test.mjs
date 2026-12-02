@@ -13,7 +13,7 @@ const releaseCommit = "0123456789abcdef0123456789abcdef01234567";
 const releaseImageTag = releaseCommit.slice(0, 12);
 
 async function temporaryDirectory(t) {
-  const directory = await mkdtemp(path.join(tmpdir(), "internal-multitable-source-version-"));
+  const directory = await mkdtemp(path.join(tmpdir(), "gridbase-source-version-"));
   t.after(async () => await rm(directory, { recursive: true, force: true }));
   return directory;
 }

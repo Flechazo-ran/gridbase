@@ -9,7 +9,7 @@ import type {
   ImportValidationResult,
   JsonValue,
   RecordData,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { ApiException, type ApiErrorBody } from "../../common/api.exception";
 import { Prisma } from "../../generated/prisma/client";

@@ -23,7 +23,7 @@ import {
   type RecordData,
   type RelationDisplayState,
   type TableRecordDto,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 import dayjs, { type Dayjs } from "dayjs";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 

@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import { FORMULA_RESULT_TYPES, type FormulaFieldConfig, type FormulaResultType } from "@internal-multitable/shared";
-import { FORMULA_LIMITS } from "@internal-multitable/formula-engine";
+import { FORMULA_RESULT_TYPES, type FormulaFieldConfig, type FormulaResultType } from "@gridbase/shared";
+import { FORMULA_LIMITS } from "@gridbase/formula-engine";
 
 import { ApiException } from "../../common/api.exception";
 

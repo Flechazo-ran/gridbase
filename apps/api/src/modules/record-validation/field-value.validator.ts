@@ -4,7 +4,7 @@ import {
   isBasicEditableFieldType,
   type BasicEditableFieldType,
   type JsonValue,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 

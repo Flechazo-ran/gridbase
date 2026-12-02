@@ -228,7 +228,7 @@ check_storage() {
   fi
 }
 
-printf 'Internal Multitable Health Check\nMode: %s\nEnvironment: %s\n\n' "$MODE" "$ENV_FILE"
+printf 'GridBase Health Check\nMode: %s\nEnvironment: %s\n\n' "$MODE" "$ENV_FILE"
 if [[ "$MODE" == "compose" ]]; then
   required_env_ok POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD WEB_ORIGIN SESSION_SECRET
   check_docker

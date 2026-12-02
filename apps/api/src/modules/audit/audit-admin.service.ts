@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import { AUDIT_ACTIONS, AUDIT_RESOURCE_TYPES, type AuditListResponse, type AuditLogDetailDto, type AuditLogDto, type JsonValue } from "@internal-multitable/shared";
+import { AUDIT_ACTIONS, AUDIT_RESOURCE_TYPES, type AuditListResponse, type AuditLogDetailDto, type AuditLogDto, type JsonValue } from "@gridbase/shared";
 import { ApiException } from "../../common/api.exception";
 import type { AuditLog, Prisma } from "../../generated/prisma/client";
 import { PrismaService } from "../../database/prisma.service";

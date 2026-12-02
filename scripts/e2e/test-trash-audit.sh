@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-trash_audit_e2e_database="internal_multitable_trash_audit_e2e"
+trash_audit_e2e_database="gridbase_trash_audit_e2e"
 trash_audit_e2e_api_port="${TEST_E2E_API_PORT:-3051}"
 trash_audit_e2e_web_port="${TEST_E2E_WEB_PORT:-3050}"
-trash_audit_e2e_storage="$(mktemp -d /private/tmp/internal_multitable_trash_audit_e2e_storage.XXXXXX)"
+trash_audit_e2e_storage="$(mktemp -d /private/tmp/gridbase_trash_audit_e2e_storage.XXXXXX)"
 set -a
 source .env
 set +a
@@ -46,7 +46,7 @@ export TABLES_FIELDS_E2E_USERNAME="trash_audit_tables_fields_user_${trash_audit_
 export TABLES_FIELDS_E2E_TABLE_NAME="trash_audit_tables_fields_${trash_audit_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${trash_audit_e2e_database} WITH (FORCE);" >/dev/null
+  docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${trash_audit_e2e_database} WITH (FORCE);" >/dev/null
 }
 
 cleanup() {
@@ -57,6 +57,6 @@ cleanup() {
 
 trap cleanup EXIT
 drop_database
-docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${trash_audit_e2e_database};" >/dev/null
-pnpm --filter @internal-multitable/api db:deploy
+docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${trash_audit_e2e_database};" >/dev/null
+pnpm --filter @gridbase/api db:deploy
 pnpm exec playwright test tests/e2e/trash-audit.spec.ts

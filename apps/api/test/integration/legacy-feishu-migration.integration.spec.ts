@@ -232,7 +232,7 @@ describe("Legacy migration Legacy migration dry-run", () => {
       await expect(writer.commit(value, {
         mode: "commit",
         confirmation: value.migrationRunId,
-        expectedDatabaseName: "internal_multitable_legacy_migration_preview",
+        expectedDatabaseName: "gridbase_legacy_migration_preview",
         backup,
         migrationCodeGitCommit: "synthetic-test-commit",
       })).rejects.toThrow();
@@ -262,7 +262,7 @@ describe("Legacy migration Legacy migration dry-run", () => {
     const input = {
       mode: "commit",
       confirmation: value.migrationRunId,
-      expectedDatabaseName: "internal_multitable_legacy_migration_preview",
+      expectedDatabaseName: "gridbase_legacy_migration_preview",
       backup,
       migrationCodeGitCommit: "synthetic-test-commit",
     };
@@ -308,7 +308,7 @@ describe("Legacy migration Legacy migration dry-run", () => {
     await expect(writer.commit(value, {
       mode: "commit",
       confirmation: "wrong",
-      expectedDatabaseName: "internal_multitable_legacy_migration_preview",
+      expectedDatabaseName: "gridbase_legacy_migration_preview",
       backup: await backupEvidence(),
       migrationCodeGitCommit: "synthetic-test-commit",
     })).rejects.toThrow("MIGRATION_COMMIT_CONFIRMATION_INVALID");

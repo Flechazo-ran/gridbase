@@ -44,13 +44,13 @@ importers:
       '@fast-csv/parse':
         specifier: ^5.0.7
         version: 5.0.7
-      '@internal-multitable/business-configs-customer-contract-standard':
+      '@gridbase/business-configs-customer-contract-standard':
         specifier: workspace:*
         version: link:../../business-configs/customer-contract-standard
-      '@internal-multitable/formula-engine':
+      '@gridbase/formula-engine':
         specifier: workspace:*
         version: link:../../packages/formula-engine
-      '@internal-multitable/shared':
+      '@gridbase/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@nestjs/common':
@@ -186,7 +186,7 @@ importers:
       '@fontsource-variable/noto-sans-sc':
         specifier: 5.3.0
         version: 5.3.0
-      '@internal-multitable/shared':
+      '@gridbase/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@tanstack/react-table':
@@ -235,7 +235,7 @@ importers:
 
   business-configs/customer-contract-standard:
     dependencies:
-      '@internal-multitable/shared':
+      '@gridbase/shared':
         specifier: workspace:*
         version: link:../../packages/shared
 

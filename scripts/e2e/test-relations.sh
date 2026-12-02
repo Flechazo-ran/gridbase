@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-relations_e2e_database="internal_multitable_relations_e2e"
+relations_e2e_database="gridbase_relations_e2e"
 test_e2e_api_origin="${API_ORIGIN:-}"
 test_e2e_web_origin="${WEB_ORIGIN:-}"
 test_e2e_api_port="${API_PORT:-}"
@@ -92,7 +92,7 @@ export FORMULAS_E2E_CHANGED_PASSWORD="Changed-$(openssl rand -hex 16)"
 export FORMULAS_E2E_TABLE_NAME="Formulas Formula Table ${relations_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${relations_e2e_database} WITH (FORCE);" >/dev/null
+  docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${relations_e2e_database} WITH (FORCE);" >/dev/null
 }
 cleanup() {
   drop_database
@@ -100,7 +100,7 @@ cleanup() {
 }
 trap cleanup EXIT
 drop_database
-docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${relations_e2e_database};" >/dev/null
-pnpm --filter @internal-multitable/api db:deploy
+docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${relations_e2e_database};" >/dev/null
+pnpm --filter @gridbase/api db:deploy
 # Business surfaces business convergence is exercised later by its dedicated disposable database fixture.
 pnpm exec playwright test --grep-invert "Computed fields|Import and export|Attachments|Trash and audit|Business configuration|Member permissions|Participant lists|Business surfaces" "$@"

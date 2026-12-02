@@ -6,7 +6,7 @@
 - PostgreSQL image digest used during verification: `sha256:80630f83606d8db77d30b3851b16a9f78be2d0d4dda6f7b82a1fdca5ebe3acba`
 - Prisma CLI / Client / PostgreSQL adapter: `7.9.1`
 - Node.js verified: `22.23.2`
-- Development database: `internal_multitable`
+- Development database: `gridbase`
 - Default host port: `5432` (override with `POSTGRES_PORT` when occupied)
 
 The root `.env` is the canonical local environment file and is ignored by Git. Prisma 7 loads it through `apps/api/prisma.config.ts`; the NestJS entry point loads the same file. No environment file is copied into an application directory.
@@ -32,7 +32,7 @@ pnpm db:migrate
 pnpm db:verify
 ```
 
-`pnpm db:down` stops and removes the Compose container and network but deliberately does not pass `-v`; the `internal_multitable_postgres_data` volume remains intact.
+`pnpm db:down` stops and removes the Compose container and network but deliberately does not pass `-v`; the `gridbase_postgres_data` volume remains intact.
 
 ## Core Tables
 
@@ -164,12 +164,12 @@ schema.prisma -> reviewed migration.sql -> migrate deploy
 
 `prisma db push` is not a formal schema path. The initial migration is `20260807083216_core_schema_core_schema`.
 
-The Core schema clean-rebuild acceptance used the disposable database `internal_multitable_core_schema_rebuild`:
+The Core schema clean-rebuild acceptance used the disposable database `gridbase_core_schema_rebuild`:
 
 ```text
 CREATE empty disposable database
 -> pnpm db:deploy with its DATABASE_URL
--> pnpm --filter @internal-multitable/api db:verify
+-> pnpm --filter @gridbase/api db:verify
 -> DROP disposable database
 ```
 

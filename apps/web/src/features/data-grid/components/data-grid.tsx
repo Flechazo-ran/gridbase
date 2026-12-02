@@ -33,7 +33,7 @@ import {
   type JsonValue,
   type TableRecordDto,
   type ViewConfig,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 import {
   useCallback,
   createContext,

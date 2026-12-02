@@ -20,7 +20,7 @@ cp "$ROOT/docker-compose.prod.yml" "$RELEASE_ROOT/docker-compose.prod.yml"
 
 commit="0123456789abcdef0123456789abcdef01234567"
 image_tag=${commit:0:12}
-printf '{"project":"internal-multitable","commit":"%s","imageTag":"%s"}\n' "$commit" "$image_tag" > "$RELEASE_ROOT/source-info.json"
+printf '{"project":"gridbase","commit":"%s","imageTag":"%s"}\n' "$commit" "$image_tag" > "$RELEASE_ROOT/source-info.json"
 printf '%s\n' \
   'POSTGRES_DB=release_fixture' \
   'POSTGRES_USER=release_fixture' \

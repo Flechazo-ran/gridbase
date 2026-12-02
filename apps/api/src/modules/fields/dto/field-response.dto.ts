@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
-import { ALL_FIELD_TYPES, type ComputedFieldMeta, type FieldType } from "@internal-multitable/shared";
+import { ALL_FIELD_TYPES, type ComputedFieldMeta, type FieldType } from "@gridbase/shared";
 
 export class FieldOptionResponseDto {
   @ApiProperty({ format: "uuid" })

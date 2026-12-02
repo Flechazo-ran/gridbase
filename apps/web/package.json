@@ -1,6 +1,6 @@
 {
-  "name": "@internal-multitable/web",
-  "version": "1.0.0",
+  "name": "@gridbase/web",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev --port ${WEB_PORT:-3100}",
@@ -13,7 +13,7 @@
     "@ant-design/icons": "6.1.0",
     "@ant-design/v5-patch-for-react-19": "1.0.3",
     "@fontsource-variable/noto-sans-sc": "5.3.0",
-    "@internal-multitable/shared": "workspace:*",
+    "@gridbase/shared": "workspace:*",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/react-virtual": "^3.14.9",
     "antd": "5.29.1",

@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import type { AttachmentFieldConfig, AttachmentMutationResponse } from "@internal-multitable/shared";
+import type { AttachmentFieldConfig, AttachmentMutationResponse } from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import type { Prisma } from "../../generated/prisma/client";

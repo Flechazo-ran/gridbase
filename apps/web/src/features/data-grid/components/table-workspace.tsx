@@ -20,7 +20,7 @@ import type {
   PersonalViewDto,
   RecordQueryRequest,
   TableRecordDto,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -756,9 +756,9 @@ export function TableWorkspace({ tableId, tableSlug, headerNav }: { tableId: str
       >
         <aside className="table-sidebar" aria-label="数据表导航">
           <div className="table-sidebar-brand-row">
-            <Link className="table-sidebar-brand" href="/" aria-label="客户合同管理系统">
+            <Link className="table-sidebar-brand" href="/" aria-label="GridBase">
               <BrandIcon />
-              {!sidebarCollapsed ? <span>客户合同管理系统</span> : null}
+              {!sidebarCollapsed ? <span>GridBase</span> : null}
             </Link>
             <Tooltip title={sidebarCollapsed ? "展开工作表导航" : "收起工作表导航"} placement="right">
               <button

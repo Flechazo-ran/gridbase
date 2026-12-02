@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-attachments_e2e_database="internal_multitable_attachments_e2e"
+attachments_e2e_database="gridbase_attachments_e2e"
 attachments_e2e_api_port="${API_PORT:-3041}"
 attachments_e2e_web_port="${WEB_PORT:-3040}"
-attachments_e2e_storage="$(mktemp -d /private/tmp/internal_multitable_attachments_e2e_storage.XXXXXX)"
+attachments_e2e_storage="$(mktemp -d /private/tmp/gridbase_attachments_e2e_storage.XXXXXX)"
 set -a
 source .env
 set +a
@@ -50,7 +50,7 @@ export TABLES_FIELDS_E2E_USERNAME="attachments_legacy_tables_fields_user_${attac
 export TABLES_FIELDS_E2E_TABLE_NAME="attachments_legacy_tables_fields_${attachments_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${attachments_e2e_database} WITH (FORCE);" >/dev/null
+  docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${attachments_e2e_database} WITH (FORCE);" >/dev/null
 }
 
 cleanup() {
@@ -61,6 +61,6 @@ cleanup() {
 
 trap cleanup EXIT
 drop_database
-docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${attachments_e2e_database};" >/dev/null
-pnpm --filter @internal-multitable/api db:deploy
+docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${attachments_e2e_database};" >/dev/null
+pnpm --filter @gridbase/api db:deploy
 pnpm exec playwright test tests/e2e/attachments.spec.ts

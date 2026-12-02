@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-records_e2e_database="internal_multitable_records_e2e"
+records_e2e_database="gridbase_records_e2e"
 
 set -a
 source .env
@@ -50,22 +50,22 @@ export RECORDS_E2E_USER_PASSWORD="User-$(openssl rand -hex 16)"
 export RECORDS_E2E_TABLE_NAME="Records E2E Table ${records_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev \
+  docker exec gridbase-postgres-dev \
     psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
     -c "DROP DATABASE IF EXISTS ${records_e2e_database} WITH (FORCE);" >/dev/null
 }
 
 cleanup() {
-  pnpm --filter @internal-multitable/api e2e:fixtures cleanup >/dev/null || true
+  pnpm --filter @gridbase/api e2e:fixtures cleanup >/dev/null || true
   drop_database
 }
 
 trap cleanup EXIT
 drop_database
 
-docker exec internal-multitable-postgres-dev \
+docker exec gridbase-postgres-dev \
   psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
   -c "CREATE DATABASE ${records_e2e_database};" >/dev/null
 
-pnpm --filter @internal-multitable/api db:deploy
+pnpm --filter @gridbase/api db:deploy
 pnpm exec playwright test "$@"

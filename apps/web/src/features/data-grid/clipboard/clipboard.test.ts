@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { FieldDefinition, FieldType } from "@internal-multitable/shared";
+import type { FieldDefinition, FieldType } from "@gridbase/shared";
 
 import { parseClipboardMatrix } from "./clipboard-parser";
 import { serializeClipboardMatrix } from "./clipboard-serializer";

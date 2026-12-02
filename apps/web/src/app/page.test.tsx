@@ -46,8 +46,8 @@ describe("HomePage", () => {
   it("renders the administrator empty state when no table exists", async () => {
     mocks.listTables.mockResolvedValue([]);
     render(<HomePage />);
-    expect(await screen.findByText("客户合同管理系统")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "客户合同管理系统 Logo" })).toHaveAttribute(
+    expect(await screen.findByText("GridBase")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "GridBase Logo" })).toHaveAttribute(
       "src",
       expect.stringContaining("/brand/app-icon.png"),
     );

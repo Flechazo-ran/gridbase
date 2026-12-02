@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-admin_database="internal_multitable_admin_test"
+admin_database="gridbase_admin_test"
 
 set -a
 source .env
@@ -10,7 +10,7 @@ set +a
 admin_database_url="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${admin_database}?schema=public"
 
 cleanup() {
-  docker exec internal-multitable-postgres-dev \
+  docker exec gridbase-postgres-dev \
     psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
     -c "DROP DATABASE IF EXISTS ${admin_database} WITH (FORCE);" >/dev/null
 }
@@ -18,7 +18,7 @@ cleanup() {
 trap cleanup EXIT
 cleanup
 
-docker exec internal-multitable-postgres-dev \
+docker exec gridbase-postgres-dev \
   psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
   -c "CREATE DATABASE ${admin_database};" >/dev/null
 
@@ -32,4 +32,4 @@ export LOGIN_RATE_LIMIT_MAX=100
 
 pnpm db:deploy
 pnpm db:seed
-pnpm --filter @internal-multitable/api test:admin:integration
+pnpm --filter @gridbase/api test:admin:integration

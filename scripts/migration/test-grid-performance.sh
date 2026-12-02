@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-grid_perf_database="internal_multitable_grid_perf"
+grid_perf_database="gridbase_grid_perf"
 
 set -a
 source .env
@@ -10,7 +10,7 @@ set +a
 grid_perf_database_url="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${grid_perf_database}?schema=public"
 
 cleanup() {
-  docker exec internal-multitable-postgres-dev \
+  docker exec gridbase-postgres-dev \
     psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
     -c "DROP DATABASE IF EXISTS ${grid_perf_database} WITH (FORCE);" >/dev/null
 }
@@ -18,7 +18,7 @@ cleanup() {
 trap cleanup EXIT
 cleanup
 
-docker exec internal-multitable-postgres-dev \
+docker exec gridbase-postgres-dev \
   psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
   -c "CREATE DATABASE ${grid_perf_database};" >/dev/null
 
@@ -29,6 +29,6 @@ export SESSION_COOKIE_NAME="imt_grid_perf"
 export LOGIN_RATE_LIMIT_MAX=100
 export LOGIN_RATE_LIMIT_WINDOW_MS=1000
 
-pnpm --filter @internal-multitable/api db:deploy
-pnpm --filter @internal-multitable/api db:seed
-pnpm --filter @internal-multitable/api test:grid:performance
+pnpm --filter @gridbase/api db:deploy
+pnpm --filter @gridbase/api db:seed
+pnpm --filter @gridbase/api test:grid:performance

@@ -31,7 +31,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   TABLE_PERMISSIONS,
   type TablePermission,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { useAuth } from "../../../auth/auth-context";
 import { AdminRoute } from "../../../components/admin-route";

@@ -1,4 +1,4 @@
-import type { AttachmentDto } from "@internal-multitable/shared";
+import type { AttachmentDto } from "@gridbase/shared";
 
 export interface AttachmentUploadFile {
   originalname: string;

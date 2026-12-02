@@ -9,7 +9,7 @@ export function BrandIcon({ className }: BrandIconProps) {
 
   return (
     <Image
-      alt="客户合同管理系统 Logo"
+      alt="GridBase Logo"
       className={classes}
       height={32}
       sizes="32px"

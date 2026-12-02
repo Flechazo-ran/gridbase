@@ -7,7 +7,7 @@ source "$SCRIPT_DIR/common.sh"
 
 deployment_load_environment
 
-printf 'Internal Multitable Status\n\n'
+printf 'GridBase Status\n\n'
 printf 'API: '
 deployment_status_service api || true
 printf '\nWEB: '

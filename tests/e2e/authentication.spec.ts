@@ -44,7 +44,7 @@ test("active user logs in and reaches the protected home", async ({ page }) => {
   await login(page, normalUsername, normalPassword);
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByText("Authentication E2E 普通用户")).toBeVisible();
-  await expect(page.getByText("客户合同管理系统")).toBeVisible();
+  await expect(page.getByText("GridBase")).toBeVisible();
 });
 
 test("a newly provisioned user enters the workspace without a forced password change", async ({ page }) => {

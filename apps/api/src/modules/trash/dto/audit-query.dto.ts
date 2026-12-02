@@ -2,7 +2,7 @@ import { ApiPropertyOptional } from "@nestjs/swagger";
 import { Transform, Type } from "class-transformer";
 import { IsInt, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from "class-validator";
 
-import type { AuditAction, AuditResourceType } from "@internal-multitable/shared";
+import type { AuditAction, AuditResourceType } from "@gridbase/shared";
 
 export class AuditQueryDto {
   @ApiPropertyOptional({ format: "uuid" })

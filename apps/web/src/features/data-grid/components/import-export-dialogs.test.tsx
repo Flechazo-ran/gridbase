@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { FieldDefinition, ImportSessionPreview } from "@internal-multitable/shared";
+import type { FieldDefinition, ImportSessionPreview } from "@gridbase/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ExportDialog, ImportWizard } from "./import-export-dialogs";

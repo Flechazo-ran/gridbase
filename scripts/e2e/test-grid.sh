@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-grid_e2e_database="internal_multitable_grid_e2e"
+grid_e2e_database="gridbase_grid_e2e"
 
 set -a
 source .env
@@ -59,22 +59,22 @@ export GRID_E2E_TABLE_NAME="Data grid E2E Grid ${grid_e2e_suffix}"
 export GRID_E2E_NONE_TABLE_NAME="Data grid Hidden ${grid_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev \
+  docker exec gridbase-postgres-dev \
     psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
     -c "DROP DATABASE IF EXISTS ${grid_e2e_database} WITH (FORCE);" >/dev/null
 }
 
 cleanup() {
-  pnpm --filter @internal-multitable/api e2e:fixtures cleanup >/dev/null || true
+  pnpm --filter @gridbase/api e2e:fixtures cleanup >/dev/null || true
   drop_database
 }
 
 trap cleanup EXIT
 drop_database
 
-docker exec internal-multitable-postgres-dev \
+docker exec gridbase-postgres-dev \
   psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
   -c "CREATE DATABASE ${grid_e2e_database};" >/dev/null
 
-pnpm --filter @internal-multitable/api db:deploy
+pnpm --filter @gridbase/api db:deploy
 pnpm exec playwright test "$@"

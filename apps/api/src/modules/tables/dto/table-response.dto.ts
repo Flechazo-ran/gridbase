@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
-import type { FieldType, TablePermission } from "@internal-multitable/shared";
+import type { FieldType, TablePermission } from "@gridbase/shared";
 
 export class PrimaryFieldSummaryDto {
   @ApiProperty({ format: "uuid" })

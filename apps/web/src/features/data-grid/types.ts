@@ -7,7 +7,7 @@ import type {
   ViewConfig,
   ViewGroup,
   TableRecordDto,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 export type GridPermission = EffectiveTablePermission;
 export type { GridDensity };

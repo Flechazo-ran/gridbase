@@ -8,7 +8,7 @@ import {
   TeamOutlined,
   UploadOutlined,
 } from "@ant-design/icons";
-import type { FieldDefinition, TableRecordDto } from "@internal-multitable/shared";
+import type { FieldDefinition, TableRecordDto } from "@gridbase/shared";
 import { Button, Typography } from "antd";
 import { useEffect, useState, type ReactNode } from "react";
 

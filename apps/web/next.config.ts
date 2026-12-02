@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: resolve(__dirname, "../.."),
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
-  transpilePackages: ["@internal-multitable/shared"],
+  transpilePackages: ["@gridbase/shared"],
   async rewrites() {
     const apiOrigin = process.env.API_ORIGIN ?? "http://localhost:3101";
     return [

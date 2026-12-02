@@ -48,7 +48,7 @@ Use a dedicated Compose project, disposable PostgreSQL volume, disposable attach
 - container restart and down/up without `-v` persistence;
 - PostgreSQL plus attachment-volume backup and API-level restore verification.
 
-Do not run this write fixture against `internal_multitable` or migrated business tables.
+Do not run this write fixture against `gridbase` or migrated business tables.
 
 ## Runtime Security
 

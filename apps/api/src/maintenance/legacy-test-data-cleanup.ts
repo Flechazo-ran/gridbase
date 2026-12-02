@@ -1,5 +1,5 @@
 export const LEGACY_CLEANUP_BLOCKED = "BLOCKED_UNSAFE_CLEANUP_TARGET";
-export const LEGACY_CLEANUP_DATABASE = "internal_multitable";
+export const LEGACY_CLEANUP_DATABASE = "gridbase";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
 

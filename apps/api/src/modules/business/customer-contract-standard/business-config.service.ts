@@ -1,6 +1,6 @@
 import { HttpStatus, Inject, Injectable } from "@nestjs/common";
 
-import { buildManifest, CUSTOMER_CONTRACT_STANDARD, contractFields, formulaConfig, participantFields, paymentStatusFormula, type BusinessFieldSpec, type BusinessViewSpec } from "@internal-multitable/business-configs-customer-contract-standard";
+import { buildManifest, CUSTOMER_CONTRACT_STANDARD, contractFields, formulaConfig, participantFields, paymentStatusFormula, type BusinessFieldSpec, type BusinessViewSpec } from "@gridbase/business-configs-customer-contract-standard";
 import { ApiException } from "../../../common/api.exception";
 import { PrismaService } from "../../../database/prisma.service";
 import type { AuthUserDto } from "../../auth/auth.types";

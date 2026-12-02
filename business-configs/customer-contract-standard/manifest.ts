@@ -1,4 +1,4 @@
-import type { FormulaResultType, RollupAggregation } from "@internal-multitable/shared";
+import type { FormulaResultType, RollupAggregation } from "@gridbase/shared";
 
 export const CUSTOMER_CONTRACT_STANDARD = {
   key: "customer-contract-standard",

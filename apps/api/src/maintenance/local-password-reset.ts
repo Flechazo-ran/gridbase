@@ -2,7 +2,7 @@ import type { PrismaClient } from "../generated/prisma/client";
 import { hashPassword } from "../modules/auth/auth.crypto";
 
 export const LOCAL_PASSWORD_RESET_BLOCKED = "BLOCKED_UNSAFE_PASSWORD_RESET_TARGET";
-export const LOCAL_PASSWORD_RESET_DATABASE = "internal_multitable";
+export const LOCAL_PASSWORD_RESET_DATABASE = "gridbase";
 export const LOCAL_PASSWORD_RESET_PASSWORD = "admin";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);

@@ -5,8 +5,8 @@ import type {
   ViewFilter,
   ViewGroup,
   ViewSort,
-} from "@internal-multitable/shared";
-import { DEFAULT_VIEW_CONFIG } from "@internal-multitable/shared";
+} from "@gridbase/shared";
+import { DEFAULT_VIEW_CONFIG } from "@gridbase/shared";
 
 export interface EffectiveViewDefinition {
   config: ViewConfig;

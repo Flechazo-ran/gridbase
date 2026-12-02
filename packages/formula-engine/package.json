@@ -1,6 +1,6 @@
 {
-  "name": "@internal-multitable/formula-engine",
-  "version": "1.0.0",
+  "name": "@gridbase/formula-engine",
+  "version": "1.0.1",
   "private": true,
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

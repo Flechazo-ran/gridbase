@@ -1,17 +1,17 @@
-# internal-multitable 服务器启停与日常运维说明
+# gridbase 服务器启停与日常运维说明
 
 ## 1. 项目位置
 
 服务器正式部署目录：
 
 ```bash
-/opt/internal-multitable
+/opt/gridbase
 ```
 
 进入项目目录：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 ```
 
 生产环境统一使用：
@@ -41,7 +41,7 @@ docker-compose.prod.yml
 执行：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -75,7 +75,7 @@ nginx
 只停止 Web 前端：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -117,7 +117,7 @@ docker compose \
 只停止 API 后端：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -150,7 +150,7 @@ docker compose \
 如果需要暂时让整个系统无法通过正式入口访问，但又不停止 Web、API 和数据库：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -176,7 +176,7 @@ docker compose \
 确有需要时：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -204,7 +204,7 @@ docker compose \
 停止：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -260,7 +260,7 @@ Exited
 进入项目：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 ```
 
 只启动已经部署的长期服务：
@@ -298,7 +298,7 @@ nginx      running / healthy
 需要复制粘贴直接执行时：
 
 ```bash
-cd /opt/internal-multitable && \
+cd /opt/gridbase && \
 ./stop-server.sh
 ```
 
@@ -309,14 +309,14 @@ cd /opt/internal-multitable && \
 需要复制粘贴直接执行时：
 
 ```bash
-cd /opt/internal-multitable && \
+cd /opt/gridbase && \
 ./start-server.sh
 ```
 
 启动后立即检查：
 
 ```bash
-cd /opt/internal-multitable && \
+cd /opt/gridbase && \
 docker compose \
   --env-file .env.production \
   -f docker-compose.prod.yml \
@@ -330,7 +330,7 @@ docker compose \
 查看 Compose 状态：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -359,7 +359,7 @@ grep '^NGINX_PORT=' .env.production
 查看所有服务最近日志：
 
 ```bash
-cd /opt/internal-multitable
+cd /opt/gridbase
 
 docker compose \
   --env-file .env.production \
@@ -519,14 +519,14 @@ pnpm prisma migrate reset
 ## 完整停止
 
 ```bash
-cd /opt/internal-multitable && \
+cd /opt/gridbase && \
 docker compose --env-file .env.production -f docker-compose.prod.yml stop
 ```
 
 ## 完整启动
 
 ```bash
-cd /opt/internal-multitable && \
+cd /opt/gridbase && \
 ./start-server.sh
 ```
 

@@ -1,4 +1,4 @@
-import type { GridViewDto } from "@internal-multitable/shared";
+import type { GridViewDto } from "@gridbase/shared";
 import { describe, expect, it } from "vitest";
 
 import { cloneDefinition } from "./view-definition";

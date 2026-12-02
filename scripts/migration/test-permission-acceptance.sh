@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-permissions_database="internal_multitable_permission_acceptance_test"
+permissions_database="gridbase_permission_acceptance_test"
 
 set -a
 source .env
@@ -10,7 +10,7 @@ set +a
 permissions_database_url="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${permissions_database}?schema=public"
 
 cleanup() {
-  docker exec internal-multitable-postgres-dev \
+  docker exec gridbase-postgres-dev \
     psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
     -c "DROP DATABASE IF EXISTS ${permissions_database} WITH (FORCE);" >/dev/null
 }
@@ -18,7 +18,7 @@ cleanup() {
 trap cleanup EXIT
 cleanup
 
-docker exec internal-multitable-postgres-dev \
+docker exec gridbase-postgres-dev \
   psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres \
   -c "CREATE DATABASE ${permissions_database};" >/dev/null
 
@@ -33,5 +33,5 @@ export LOGIN_RATE_LIMIT_MAX=100
 export LOGIN_RATE_LIMIT_WINDOW_MS=1000
 
 pnpm db:deploy
-pnpm --filter @internal-multitable/api db:seed
-pnpm --filter @internal-multitable/api test:permissions:integration
+pnpm --filter @gridbase/api db:seed
+pnpm --filter @gridbase/api test:permissions:integration

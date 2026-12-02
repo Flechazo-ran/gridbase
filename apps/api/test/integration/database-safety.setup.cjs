@@ -14,8 +14,8 @@ if (!databaseUrl) {
 
 const database = new URL(databaseUrl).pathname.replace(/^\/+/, "");
 
-if (database === "internal_multitable") {
+if (database === "gridbase") {
   throw new Error(
-    "Integration tests must use a disposable database, not internal_multitable",
+    "Integration tests must use a disposable database, not gridbase",
   );
 }

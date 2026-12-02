@@ -58,7 +58,7 @@ export default function ChangePasswordPage() {
       <section className="auth-panel" aria-labelledby="change-password-title">
         <div className="auth-brand">
           <BrandIcon className="auth-brand-icon" />
-          <Typography.Text>客户合同管理系统</Typography.Text>
+          <Typography.Text>GridBase</Typography.Text>
         </div>
         <div className="auth-heading">
           <Typography.Title id="change-password-title" level={1}>

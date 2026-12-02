@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-formulas_e2e_database="internal_multitable_formulas_e2e"
+formulas_e2e_database="gridbase_formulas_e2e"
 test_e2e_api_origin="${API_ORIGIN:-}"
 test_e2e_web_origin="${WEB_ORIGIN:-}"
 test_e2e_api_port="${API_PORT:-}"
@@ -52,13 +52,13 @@ export FORMULAS_E2E_CHANGED_PASSWORD="Changed-$(openssl rand -hex 16)"
 export FORMULAS_E2E_TABLE_NAME="Formulas Formula Table ${formulas_e2e_suffix}"
 
 drop_database() {
-  docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${formulas_e2e_database} WITH (FORCE);" >/dev/null
+  docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "DROP DATABASE IF EXISTS ${formulas_e2e_database} WITH (FORCE);" >/dev/null
 }
 cleanup() {
   drop_database
 }
 trap cleanup EXIT
 drop_database
-docker exec internal-multitable-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${formulas_e2e_database};" >/dev/null
-pnpm --filter @internal-multitable/api db:deploy
+docker exec gridbase-postgres-dev psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER}" -d postgres -c "CREATE DATABASE ${formulas_e2e_database};" >/dev/null
+pnpm --filter @gridbase/api db:deploy
 pnpm exec playwright test tests/e2e/formulas.spec.ts

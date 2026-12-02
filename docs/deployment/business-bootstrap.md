@@ -47,7 +47,7 @@ For a running API image, the same checks are available without changing data:
 
 ```bash
 docker compose --env-file .env.production -f docker-compose.prod.yml run --rm business-bootstrap node dist/bootstrap/business-bootstrap.cli.js verify
-pnpm --filter @internal-multitable/api business:bootstrap:verify
+pnpm --filter @gridbase/api business:bootstrap:verify
 # or from the repository root against production Compose
 bash scripts/deployment/verify-business-bootstrap.sh .env.production
 ```

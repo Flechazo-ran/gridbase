@@ -31,7 +31,7 @@ import type {
   ImportSessionPreview,
   ImportValidationResult,
   RecordQueryRequest,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ApiClientError, importExportApi } from "../../../services/api-client";

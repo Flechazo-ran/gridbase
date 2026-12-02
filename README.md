@@ -1,6 +1,8 @@
-# Internal Multitable
+# GridBase
 
-Internal Multitable is a self-hosted, intranet multi-user table system for customer contracts, customers, standards, units, and formal participant lists. Contract facts remain in `客户合同信息总表`; customer and standard management are derived business views.
+GridBase is an open-source, self-hosted multi-user table system (多维表格) built with Next.js, NestJS, and PostgreSQL. It provides tables and typed fields, records, relations, lookup/rollup, formulas, saved views, import/export, attachments, member permissions, trash, and audit logs.
+
+The repository ships with an example business configuration (`business-configs/customer-contract-standard/`) for managing customer contracts, customers, standards, organizations, and participant lists. Contract facts live in `客户合同信息总表`; customer and standard management are derived views.
 
 ## Local Development
 

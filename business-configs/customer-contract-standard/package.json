@@ -1,6 +1,6 @@
 {
-  "name": "@internal-multitable/business-configs-customer-contract-standard",
-  "version": "1.0.0",
+  "name": "@gridbase/business-configs-customer-contract-standard",
+  "version": "1.0.1",
   "private": true,
   "main": "dist/manifest.js",
   "types": "dist/manifest.d.ts",
@@ -9,6 +9,6 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@internal-multitable/shared": "workspace:*"
+    "@gridbase/shared": "workspace:*"
   }
 }

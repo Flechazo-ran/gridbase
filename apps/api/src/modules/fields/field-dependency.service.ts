@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import { extractFieldDependencies, parseFormula } from "@internal-multitable/formula-engine";
+import { extractFieldDependencies, parseFormula } from "@gridbase/formula-engine";
 
 import type { Prisma } from "../../generated/prisma/client";
 import {

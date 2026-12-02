@@ -13,10 +13,10 @@ pnpm backup:verify "$bundle" >/dev/null
 mkdir -p "$backup_root"
 tmp_root=$(mktemp -d "$backup_root/.corruption-XXXXXX")
 safety_suffix=$(openssl rand -hex 4)
-safety_db="internal_multitable_restore_safety_${safety_suffix}"
-safety_volume="internal-multitable-restore-safety-${safety_suffix}"
+safety_db="gridbase_restore_safety_${safety_suffix}"
+safety_volume="gridbase-restore-safety-${safety_suffix}"
 cleanup() {
-  docker exec "${BACKUP_DATABASE_CONTAINER:-internal-multitable-postgres-dev}" dropdb -U "${BACKUP_DATABASE_USER:-internal_multitable}" --if-exists "$safety_db" >/dev/null 2>&1 || true
+  docker exec "${BACKUP_DATABASE_CONTAINER:-gridbase-postgres-dev}" dropdb -U "${BACKUP_DATABASE_USER:-gridbase}" --if-exists "$safety_db" >/dev/null 2>&1 || true
   docker volume rm "$safety_volume" >/dev/null 2>&1 || true
   rm -rf "$tmp_root"
 }
@@ -97,8 +97,8 @@ if env "${restore_env[@]}" RESTORE_CONFIRMATION="$backup_id" pnpm backup:restore
 fi
 docker volume rm "$safety_volume" >/dev/null
 
-docker exec "${BACKUP_DATABASE_CONTAINER:-internal-multitable-postgres-dev}" createdb -U "${BACKUP_DATABASE_USER:-internal_multitable}" "$safety_db"
-docker exec "${BACKUP_DATABASE_CONTAINER:-internal-multitable-postgres-dev}" psql -U "${BACKUP_DATABASE_USER:-internal_multitable}" -d "$safety_db" -c 'CREATE TABLE occupied(id integer)' >/dev/null
+docker exec "${BACKUP_DATABASE_CONTAINER:-gridbase-postgres-dev}" createdb -U "${BACKUP_DATABASE_USER:-gridbase}" "$safety_db"
+docker exec "${BACKUP_DATABASE_CONTAINER:-gridbase-postgres-dev}" psql -U "${BACKUP_DATABASE_USER:-gridbase}" -d "$safety_db" -c 'CREATE TABLE occupied(id integer)' >/dev/null
 if env "${restore_env[@]}" RESTORE_CONFIRMATION="$backup_id" pnpm backup:restore "$bundle" >/dev/null 2>&1; then
   echo "non-empty database target was accepted" >&2
   exit 1

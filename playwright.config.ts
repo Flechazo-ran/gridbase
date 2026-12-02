@@ -27,7 +27,7 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
-      command: `API_ORIGIN=${process.env.TEST_E2E_API_ORIGIN ?? process.env.API_ORIGIN ?? "http://localhost:3101"} pnpm --filter @internal-multitable/web exec next dev --port ${process.env.TEST_E2E_WEB_PORT ?? process.env.WEB_PORT ?? "3100"}`,
+      command: `API_ORIGIN=${process.env.TEST_E2E_API_ORIGIN ?? process.env.API_ORIGIN ?? "http://localhost:3101"} pnpm --filter @gridbase/web exec next dev --port ${process.env.TEST_E2E_WEB_PORT ?? process.env.WEB_PORT ?? "3100"}`,
       url: process.env.TEST_E2E_WEB_ORIGIN ?? process.env.WEB_ORIGIN ?? "http://localhost:3100",
       reuseExistingServer: false,
       timeout: 120_000,

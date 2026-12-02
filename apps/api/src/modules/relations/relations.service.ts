@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
 
-import type { JsonValue, RelationDisplayState, RelationFieldConfig } from "@internal-multitable/shared";
+import type { JsonValue, RelationDisplayState, RelationFieldConfig } from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import type { Prisma } from "../../generated/prisma/client";

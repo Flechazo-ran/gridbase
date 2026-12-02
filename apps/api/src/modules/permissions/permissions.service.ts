@@ -5,7 +5,7 @@ import {
   isTablePermission,
   type EffectiveTablePermission,
   type TablePermission,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 import { ApiException } from "../../common/api.exception";
 import type { User } from "../../generated/prisma/client";

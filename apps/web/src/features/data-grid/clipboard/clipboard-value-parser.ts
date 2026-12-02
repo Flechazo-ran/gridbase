@@ -3,7 +3,7 @@ import {
   type FieldDefinition,
   type JsonValue,
   type RelationOptionDto,
-} from "@internal-multitable/shared";
+} from "@gridbase/shared";
 
 export class ClipboardValueError extends Error {
   constructor(message: string) {

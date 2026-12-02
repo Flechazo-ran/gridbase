@@ -11,11 +11,11 @@ import { assertRestorableTargetDatabase } from "./restore-policy.mjs";
 
 const root = path.resolve(process.cwd());
 const sourceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const backupFormat = "internal-multitable-backup-v1";
+const backupFormat = "gridbase-backup-v1";
 const backupRoot = path.resolve(process.env.BACKUP_ROOT ?? path.join(root, "private/backups/production"));
-const pgContainer = process.env.BACKUP_DATABASE_CONTAINER ?? "internal-multitable-postgres-dev";
-const databaseUser = process.env.BACKUP_DATABASE_USER ?? process.env.POSTGRES_USER ?? "internal_multitable";
-const databaseName = process.env.BACKUP_DATABASE_NAME ?? process.env.POSTGRES_DB ?? "internal_multitable";
+const pgContainer = process.env.BACKUP_DATABASE_CONTAINER ?? "gridbase-postgres-dev";
+const databaseUser = process.env.BACKUP_DATABASE_USER ?? process.env.POSTGRES_USER ?? "gridbase";
+const databaseName = process.env.BACKUP_DATABASE_NAME ?? process.env.POSTGRES_DB ?? "gridbase";
 const attachmentRoot = path.resolve(process.env.BACKUP_ATTACHMENT_ROOT ?? path.join(root, "storage/attachments"));
 const attachmentVolume = process.env.BACKUP_ATTACHMENT_VOLUME;
 const utilityImage = process.env.BACKUP_UTILITY_IMAGE ?? "postgres:18.3-bookworm";
@@ -211,7 +211,7 @@ async function verifyBackup(bundle) {
   }
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const currentManifest = manifest.format === backupFormat && /^\d{8}-\d{6}-[a-f0-9]{12}$/.test(manifest.backupId ?? "");
-  const legacyManifest = /^internal-multitable-phase\d+-backup-v1$/.test(manifest.format ?? "") && /^phase\d+-/.test(manifest.backupId ?? "");
+  const legacyManifest = /^gridbase-phase\d+-backup-v1$/.test(manifest.format ?? "") && /^phase\d+-/.test(manifest.backupId ?? "");
   if ((!currentManifest && !legacyManifest) || manifest.backupFormatVersion !== 1 || !manifest.components) fail("BACKUP_MANIFEST_INVALID", "unsupported manifest schema");
   if (!Number.isInteger(manifest.attachments?.fileCount) || !/^[a-f0-9]{64}$/.test(manifest.components.databaseDump?.sha256 ?? "") || !/^[a-f0-9]{64}$/.test(manifest.components.attachmentArchive?.sha256 ?? "")) fail("BACKUP_MANIFEST_INVALID", "missing component metadata");
   const manifestText = JSON.stringify(manifest);

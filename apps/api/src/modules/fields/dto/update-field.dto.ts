@@ -9,7 +9,7 @@ import {
   MinLength,
 } from "class-validator";
 
-import { BASIC_EDITABLE_FIELD_TYPES } from "@internal-multitable/shared";
+import { BASIC_EDITABLE_FIELD_TYPES } from "@gridbase/shared";
 
 export class UpdateFieldDto {
   @ApiPropertyOptional({ enum: BASIC_EDITABLE_FIELD_TYPES })

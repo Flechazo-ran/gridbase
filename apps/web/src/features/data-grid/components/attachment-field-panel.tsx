@@ -11,7 +11,7 @@ import {
   WarningOutlined,
 } from "@ant-design/icons";
 import { Alert, Button, List, Popconfirm, Tag, Typography } from "antd";
-import type { FieldDefinition, TableRecordDto } from "@internal-multitable/shared";
+import type { FieldDefinition, TableRecordDto } from "@gridbase/shared";
 import { useRef, useState, type ClipboardEvent, type DragEvent } from "react";
 
 import { ApiClientError, attachmentsApi } from "../../../services/api-client";

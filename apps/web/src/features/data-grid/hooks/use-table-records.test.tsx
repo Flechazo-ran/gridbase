@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import type { RecordListResponse, RecordQueryRequest, TableRecordDto } from "@internal-multitable/shared";
+import type { RecordListResponse, RecordQueryRequest, TableRecordDto } from "@gridbase/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useTableRecords } from "./use-table-records";

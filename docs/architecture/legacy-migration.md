@@ -93,7 +93,7 @@ The ignored report suite includes participant-order evidence, Relation readiness
 
 ## Dry-run writer
 
-The writer refuses any database whose name does not end in `legacy_migration_preview` or `legacy_migration_dryrun`. The real Legacy migration preview command recreates only `internal_multitable_legacy_migration_dryrun`.
+The writer refuses any database whose name does not end in `legacy_migration_preview` or `legacy_migration_dryrun`. The real Legacy migration preview command recreates only `gridbase_legacy_migration_dryrun`.
 
 It explicitly applies the Business configuration manifest, requires both Target business tables to contain zero active Records, and writes all `READY` rows in one transaction through `RecordsService`. Contracts are written first. Participant relations are then built from created Target Record IDs and sorted by signing date ascending, blank dates last, then Target Record ID.
 

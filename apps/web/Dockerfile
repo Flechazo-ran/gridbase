@@ -19,8 +19,8 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store,sharing=locked \
 FROM dependencies AS builder
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1 API_ORIGIN=http://api:3001
-RUN pnpm --filter @internal-multitable/shared build \
-  && pnpm --filter @internal-multitable/web build
+RUN pnpm --filter @gridbase/shared build \
+  && pnpm --filter @gridbase/web build
 
 FROM ${NODE_IMAGE} AS runtime
 WORKDIR /app

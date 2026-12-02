@@ -25,7 +25,7 @@ export LOGIN_RATE_LIMIT_MAX=100
 export LOGIN_RATE_LIMIT_WINDOW_MS=1000
 
 cleanup() {
-  pnpm --filter @internal-multitable/api e2e:fixtures cleanup >/dev/null || true
+  pnpm --filter @gridbase/api e2e:fixtures cleanup >/dev/null || true
 }
 
 trap cleanup EXIT

@@ -1,6 +1,6 @@
 import { CheckCircleFilled, ClockCircleOutlined, PaperClipOutlined, WarningFilled, WarningOutlined } from "@ant-design/icons";
 import { Checkbox, Tag, Tooltip } from "antd";
-import type { ComputedFieldError, FieldType, FieldDefinition, FormulaRuntimeError, JsonValue, RelationDisplayState } from "@internal-multitable/shared";
+import type { ComputedFieldError, FieldType, FieldDefinition, FormulaRuntimeError, JsonValue, RelationDisplayState } from "@gridbase/shared";
 import type { ReactNode } from "react";
 
 import { attachmentValues } from "../attachments";

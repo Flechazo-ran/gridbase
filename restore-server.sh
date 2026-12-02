@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="${PROJECT_DIR:-/opt/internal-multitable}"
+PROJECT_DIR="${PROJECT_DIR:-/opt/gridbase}"
 BUNDLE="${1:-}"
 REPLACE=false
 CONFIRMATION="${RESTORE_CONFIRMATION:-}"

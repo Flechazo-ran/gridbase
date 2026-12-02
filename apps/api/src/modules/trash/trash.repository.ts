@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import type { TrashResourceType } from "@internal-multitable/shared";
+import type { TrashResourceType } from "@gridbase/shared";
 import { PrismaService } from "../../database/prisma.service";
 import { Prisma } from "../../generated/prisma/client";
 
