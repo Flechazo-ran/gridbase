@@ -111,24 +111,24 @@ const context = { actorUserId: "admin", ipAddress: "127.0.0.1" };
 describe("ParticipantImportService", () => {
   it("previews names independently from the customer-unit library", async () => {
     const { service } = createHarness();
-    const result = await service.preview({ standardId: ids.standard, rawText: "华为技术有限公司、北京大学、华为技术有限公司" }, admin);
+    const result = await service.preview({ standardId: ids.standard, rawText: "示范科技有限公司、示范大学、示范科技有限公司" }, admin);
 
     expect(result).toMatchObject({ parsedCount: 2, newParticipantCount: 2, duplicateInputCount: 1, alreadyParticipantCount: 0 });
     expect(result.items.map((item) => [item.cleanedName, item.status, item.originalOrder])).toEqual([
-      ["华为技术有限公司", "NEW_PARTICIPANT", 1],
-      ["北京大学", "NEW_PARTICIPANT", 2],
-      ["华为技术有限公司", "DUPLICATE_INPUT", null],
+      ["示范科技有限公司", "NEW_PARTICIPANT", 1],
+      ["示范大学", "NEW_PARTICIPANT", 2],
+      ["示范科技有限公司", "DUPLICATE_INPUT", null],
     ]);
   });
 
   it("commits a versioned name list without creating customer-unit records", async () => {
     const harness = createHarness();
-    const result = await harness.service.commit({ standardId: ids.standard, rawText: "华为技术有限公司、北京大学、华为技术有限公司", expectedCurrentVersion: 0 }, admin, context);
+    const result = await harness.service.commit({ standardId: ids.standard, rawText: "示范科技有限公司、示范大学、示范科技有限公司", expectedCurrentVersion: 0 }, admin, context);
 
-    expect(result).toMatchObject({ version: 1, participantNames: ["华为技术有限公司", "北京大学"], addedParticipantCount: 2, duplicateInputCount: 1 });
+    expect(result).toMatchObject({ version: 1, participantNames: ["示范科技有限公司", "示范大学"], addedParticipantCount: 2, duplicateInputCount: 1 });
     expect(harness.memberRows).toEqual([
-      { versionId: "version-1", participantName: "华为技术有限公司", participantKey: "华为技术有限公司", originalOrder: 1 },
-      { versionId: "version-1", participantName: "北京大学", participantKey: "北京大学", originalOrder: 2 },
+      { versionId: "version-1", participantName: "示范科技有限公司", participantKey: "示范科技有限公司", originalOrder: 1 },
+      { versionId: "version-1", participantName: "示范大学", participantKey: "示范大学", originalOrder: 2 },
     ]);
     expect(harness.transaction.record.create).toHaveBeenCalledTimes(1);
     expect(harness.transaction.record.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ tableId: ids.imports }) }));

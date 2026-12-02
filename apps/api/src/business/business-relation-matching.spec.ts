@@ -9,8 +9,8 @@ describe("business relation matching", () => {
   });
 
   it("returns one exact or uniquely normalized match", () => {
-    expect(relationCandidates([record("1", "东南大学")], primary, " 东南大学\u3000")).toEqual([
-      { id: "1", label: "东南大学" },
+    expect(relationCandidates([record("1", "示范理工大学")], primary, " 示范理工大学\u3000")).toEqual([
+      { id: "1", label: "示范理工大学" },
     ]);
   });
 

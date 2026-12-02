@@ -36,15 +36,15 @@ describe("ParticipantImportWorkflow", () => {
     api.standard.mockResolvedValue(standard);
     api.preview.mockResolvedValue({
       standard, parsedCount: 2, newParticipantCount: 2, duplicateInputCount: 1, alreadyParticipantCount: 0,
-      changes: { currentCount: 0, nextCount: 2, added: [{ name: "华为技术有限公司", order: 1 }, { name: "北京大学", order: 2 }], removed: [], reordered: [], unchangedCount: 0 },
+      changes: { currentCount: 0, nextCount: 2, added: [{ name: "示范科技有限公司", order: 1 }, { name: "示范大学", order: 2 }], removed: [], reordered: [], unchangedCount: 0 },
       items: [
-        { originalName: "华为技术有限公司", cleanedName: "华为技术有限公司", status: "NEW_PARTICIPANT", originalOrder: 1 },
-        { originalName: "北京大学", cleanedName: "北京大学", status: "NEW_PARTICIPANT", originalOrder: 2 },
-        { originalName: "华为技术有限公司", cleanedName: "华为技术有限公司", status: "DUPLICATE_INPUT", originalOrder: null },
+        { originalName: "示范科技有限公司", cleanedName: "示范科技有限公司", status: "NEW_PARTICIPANT", originalOrder: 1 },
+        { originalName: "示范大学", cleanedName: "示范大学", status: "NEW_PARTICIPANT", originalOrder: 2 },
+        { originalName: "示范科技有限公司", cleanedName: "示范科技有限公司", status: "DUPLICATE_INPUT", originalOrder: null },
       ],
     });
     api.commit.mockResolvedValue({
-      historyRecordId: "history-1", standard, parsedCount: 2, participantNames: ["华为技术有限公司", "北京大学"],
+      historyRecordId: "history-1", standard, parsedCount: 2, participantNames: ["示范科技有限公司", "示范大学"],
       newParticipantCount: 2, addedParticipantCount: 2, duplicateInputCount: 1, alreadyParticipantCount: 0,
       sourceType: "paste", version: 1, removedParticipantCount: 0,
       changes: { currentCount: 0, nextCount: 2, added: [], removed: [], reordered: [], unchangedCount: 0 },
@@ -58,7 +58,7 @@ describe("ParticipantImportWorkflow", () => {
     await waitFor(() => expect(api.records).toHaveBeenCalled());
     fireEvent.mouseDown(screen.getByRole("combobox", { name: "选择标准" }));
     fireEvent.click(await screen.findByText("测试标准"));
-    fireEvent.change(screen.getByRole("textbox", { name: "参编单位名单" }), { target: { value: "华为技术有限公司、北京大学、华为技术有限公司" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "参编单位名单" }), { target: { value: "示范科技有限公司、示范大学、示范科技有限公司" } });
 
     expect(await screen.findByText("已识别 2 个单位")).toBeInTheDocument();
     expect(screen.getAllByText("新增参编单位").length).toBeGreaterThan(0);
@@ -67,7 +67,7 @@ describe("ParticipantImportWorkflow", () => {
     fireEvent.click(screen.getByRole("button", { name: "导入正式参编名单" }));
 
     await waitFor(() => expect(api.commit).toHaveBeenCalledWith({
-      standardId: "standard-1", rawText: "华为技术有限公司、北京大学、华为技术有限公司", sourceType: "paste", expectedCurrentVersion: 0,
+      standardId: "standard-1", rawText: "示范科技有限公司、示范大学、示范科技有限公司", sourceType: "paste", expectedCurrentVersion: 0,
     }));
     expect(await screen.findByText("完整名单 V1 已生效：共 2 个参编单位，新增 2，移出 0，批内重复 1")).toBeInTheDocument();
     expect(onImported).toHaveBeenCalledTimes(1);
